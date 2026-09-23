@@ -18,22 +18,27 @@ export function minesMultiplier(mines: number, picks: number) {
 
 const gemSvg = () =>
   svg(`<svg viewBox="0 0 64 64" class="mn-gem" aria-hidden="true">
-    <defs><linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".5" stop-color="#e6c579"/><stop offset="1" stop-color="#9a7430"/></linearGradient></defs>
-    <path d="M20 10h24l12 14-24 32L8 24z" fill="url(#mg1)"/>
-    <path d="M8 24h48M20 10l6 14 6-14 6 14 6-14M26 24l6 32 6-32" fill="none" stroke="rgba(80,55,15,.55)" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M20 10h24l-6 14H26z" fill="rgba(255,255,255,.35)"/>
+    <path d="M20 10h24l12 14-24 32L8 24z" fill="#6ff0ff"/>
+    <path d="M20 10h24l-6 14H26z" fill="#e6feff"/>
+    <path d="M8 24h48L32 56z" fill="#1fb4e6"/>
+    <path d="M26 24h12L32 56z" fill="#5fe0ff"/>
+    <path d="M20 10h24l12 14-24 32L8 24z M8 24h48" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M14 20 l4 -5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
   </svg>`);
 
 const mineSvg = () =>
   svg(`<svg viewBox="0 0 64 64" class="mn-mine" aria-hidden="true">
-    <g stroke="#2a0c12" stroke-width="4" stroke-linecap="round"><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6"/></g>
-    <circle cx="32" cy="32" r="16" fill="#b3263a"/>
-    <circle cx="32" cy="32" r="16" fill="none" stroke="#5e0f1c" stroke-width="2"/>
-    <circle cx="26" cy="26" r="5" fill="rgba(255,210,215,.75)"/>
+    <defs><radialGradient id="mb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7a6bd0"/><stop offset=".5" stop-color="#2e2466"/><stop offset="1" stop-color="#0c0826"/></radialGradient></defs>
+    <path d="M40 16 q6 -9 14 -6" fill="none" stroke="#d9b37a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="55" cy="9" r="5" fill="#ffc83d"/><circle cx="55" cy="9" r="2.4" fill="#fff"/>
+    <rect x="34" y="14" width="10" height="9" rx="2" fill="#4b3f8c" transform="rotate(35 39 18)"/>
+    <circle cx="30" cy="38" r="21" fill="url(#mb)"/>
+    <ellipse cx="23" cy="29" rx="7" ry="4.5" fill="rgba(255,255,255,.55)" transform="rotate(-30 23 29)"/>
   </svg>`);
 
 export function mount(root: HTMLElement) {
   const shell = gameShell({
+    id: 'mines',
     kicker: 'KEC Original',
     title: 'Mines',
     rtp: '99%',
@@ -98,7 +103,7 @@ export function mount(root: HTMLElement) {
     sfx.tick();
   });
 
-  const startBtn = h('button.btn.btn-gold.btn-lg.btn-block', { type: 'button' }, 'Započni igru');
+  const startBtn = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button' }, 'Započni igru');
   const randomBtn = h('button.btn.btn-block', { type: 'button' }, 'Nasumično polje');
   shell.panel.append(
     bet.el,
@@ -131,6 +136,7 @@ export function mount(root: HTMLElement) {
     hudWin.textContent = money(phase === 'idle' ? 0 : stake * cur);
     startBtn.textContent = phase === 'idle' ? 'Započni igru' : k === 0 ? 'Otvori bar jedno polje' : `Uzmi ${money(stake * cur)}`;
     startBtn.disabled = phase === 'busy' || (phase === 'play' && k === 0);
+    startBtn.classList.toggle('cash', phase === 'play' && k > 0);
     randomBtn.disabled = phase !== 'play';
     bet.disable(phase !== 'idle');
     range.disabled = phase !== 'idle';

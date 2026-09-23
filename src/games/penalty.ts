@@ -18,6 +18,7 @@ const rowY = (r: number) => G.top + ((r + 0.5) * (G.ground - G.top)) / 2;
 
 export function mount(root: HTMLElement) {
   const shell = gameShell({
+    id: 'penali',
     kicker: 'KEC Original',
     title: 'Penali',
     rtp: '97%',
@@ -38,7 +39,7 @@ export function mount(root: HTMLElement) {
   const crowd = Array.from({ length: 260 }, () => {
     const x = Math.random() * 800;
     const y = 18 + Math.random() * 70;
-    const hue = ['#d4b26a', '#f3ebdd', '#b3263a', '#3a5f9a', '#8e8575'][Math.floor(Math.random() * 5)];
+    const hue = ['#38d6ff', '#ffffff', '#ff3fa0', '#7a3cff', '#ffc83d'][Math.floor(Math.random() * 5)];
     return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.2 + Math.random() * 1.6).toFixed(1)}" fill="${hue}" opacity="${(0.25 + Math.random() * 0.45).toFixed(2)}"/>`;
   }).join('');
   const netV = Array.from({ length: 22 }, (_, i) => {
@@ -57,16 +58,16 @@ export function mount(root: HTMLElement) {
 
   const scene = svg(`<svg class="pk-scene" viewBox="0 0 800 520" role="img" aria-label="Gol, golman i lopta">
     <defs>
-      <radialGradient id="pkLight" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="rgba(255,244,214,.35)"/><stop offset="1" stop-color="rgba(255,244,214,0)"/></radialGradient>
-      <linearGradient id="pkPitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c5a3f"/><stop offset="1" stop-color="#0d2e20"/></linearGradient>
-      <linearGradient id="pkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090a"/><stop offset="1" stop-color="#13201a"/></linearGradient>
+      <radialGradient id="pkLight" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="rgba(160,200,255,.45)"/><stop offset="1" stop-color="rgba(160,200,255,0)"/></radialGradient>
+      <linearGradient id="pkPitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa65e"/><stop offset="1" stop-color="#0b4a3a"/></linearGradient>
+      <linearGradient id="pkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a33"/><stop offset="1" stop-color="#1c1466"/></linearGradient>
       <radialGradient id="pkBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e8e1d2"/><stop offset="1" stop-color="#9b9385"/></radialGradient>
-      <linearGradient id="pkKit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b0"/><stop offset="1" stop-color="#a37d3a"/></linearGradient>
+      <linearGradient id="pkKit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff6ff"/><stop offset=".5" stop-color="#38d6ff"/><stop offset="1" stop-color="#3f6dff"/></linearGradient>
     </defs>
     <rect width="800" height="330" fill="url(#pkSky)"/>
     <g>${crowd}</g>
-    <rect x="0" y="96" width="800" height="22" fill="#0b0d0b"/>
-    <g class="pk-boards">${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 100 + 4}" y="100" width="92" height="14" rx="2" fill="${i % 2 ? '#15120e' : '#1f1a12'}"/><text x="${i * 100 + 50}" y="111" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="8" letter-spacing="2" fill="${i % 2 ? '#8e8575' : '#d4b26a'}">${i % 2 ? 'KEC ORIGINAL' : 'KEC ♠'}</text>`).join('')}</g>
+    <rect x="0" y="96" width="800" height="22" fill="#0b0826"/>
+    <g class="pk-boards">${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 100 + 4}" y="100" width="92" height="14" rx="2" fill="${i % 2 ? '#1b1640' : '#2a1f7a'}"/><text x="${i * 100 + 50}" y="111" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="8" letter-spacing="2" fill="${i % 2 ? '#38d6ff' : '#ff3fa0'}">${i % 2 ? 'KEC ORIGINAL' : 'KEC ♠'}</text>`).join('')}</g>
     <ellipse cx="120" cy="0" rx="260" ry="150" fill="url(#pkLight)"/>
     <ellipse cx="680" cy="0" rx="260" ry="150" fill="url(#pkLight)"/>
     <rect x="0" y="318" width="800" height="202" fill="url(#pkPitch)"/>
@@ -74,27 +75,27 @@ export function mount(root: HTMLElement) {
     <path d="M60 318 H740" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
     <path d="M140 318 L90 400 H710 L660 318" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
     <ellipse cx="400" cy="468" rx="7" ry="3" fill="rgba(255,255,255,.6)"/>
-    <g class="pk-net" stroke="rgba(243,235,221,.2)" stroke-width="1">${netV}${netH}</g>
-    <path d="M${G.x0} ${G.ground} V${G.top} H${G.x1} V${G.ground}" fill="none" stroke="#f3ebdd" stroke-width="9" stroke-linejoin="round"/>
+    <g class="pk-net" stroke="rgba(200,220,255,.25)" stroke-width="1">${netV}${netH}</g>
+    <path d="M${G.x0} ${G.ground} V${G.top} H${G.x1} V${G.ground}" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" style="filter:drop-shadow(0 0 10px rgba(160,200,255,.7))"/>
     <path d="M${G.x0} ${G.ground} V${G.top} H${G.x1} V${G.ground}" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2" transform="translate(3 3)"/>
     <g class="pk-targets"></g>
     <g class="pk-keeper">
       <ellipse class="pk-shadow" cx="0" cy="0" rx="34" ry="6" fill="rgba(0,0,0,.45)"/>
       <g class="pk-body">
-        <rect x="-15" y="-52" width="11" height="44" rx="5" fill="#15120e"/>
-        <rect x="4" y="-52" width="11" height="44" rx="5" fill="#15120e"/>
-        <rect x="-17" y="-66" width="34" height="20" rx="6" fill="#15120e"/>
+        <rect x="-15" y="-52" width="11" height="44" rx="5" fill="#1b1640"/>
+        <rect x="4" y="-52" width="11" height="44" rx="5" fill="#1b1640"/>
+        <rect x="-17" y="-66" width="34" height="20" rx="6" fill="#2a1f7a"/>
         <path d="M-22 -118 h44 a6 6 0 0 1 6 6 v46 h-56 v-46 a6 6 0 0 1 6 -6z" fill="url(#pkKit)"/>
-        <text x="0" y="-80" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="22" fill="#15120e">1</text>
-        <g class="pk-arm-l"><rect x="-46" y="-116" width="26" height="11" rx="5.5" fill="url(#pkKit)"/><circle cx="-50" cy="-110.5" r="8" fill="#f3ebdd"/></g>
-        <g class="pk-arm-r"><rect x="20" y="-116" width="26" height="11" rx="5.5" fill="url(#pkKit)"/><circle cx="50" cy="-110.5" r="8" fill="#f3ebdd"/></g>
+        <text x="0" y="-80" text-anchor="middle" font-family="Exo 2 Variable,Exo 2,sans-serif" font-weight="900" font-size="22" fill="#1b1640">1</text>
+        <g class="pk-arm-l"><rect x="-46" y="-116" width="26" height="11" rx="5.5" fill="url(#pkKit)"/><circle cx="-50" cy="-110.5" r="9" fill="#ff3fa0"/></g>
+        <g class="pk-arm-r"><rect x="20" y="-116" width="26" height="11" rx="5.5" fill="url(#pkKit)"/><circle cx="50" cy="-110.5" r="9" fill="#ff3fa0"/></g>
         <circle cx="0" cy="-132" r="13" fill="#d9b48f"/>
         <path d="M-13 -136 a13 13 0 0 1 26 0 z" fill="#2a1d12"/>
       </g>
     </g>
     <g class="pk-ball">
       <ellipse class="pk-ball-shadow" cx="0" cy="16" rx="16" ry="4" fill="rgba(0,0,0,.4)"/>
-      <g class="pk-ball-body"><circle r="17" fill="url(#pkBall)"/><path d="M0 -7 l6.7 4.9 -2.6 7.9 h-8.2 l-2.6 -7.9z" fill="#15120e"/><path d="M0 -7 V-17 M6.7 -2.1 L16 -5.5 M4.1 5.8 L10 13.7 M-4.1 5.8 L-10 13.7 M-6.7 -2.1 L-16 -5.5" stroke="#15120e" stroke-width="1.6"/></g>
+      <g class="pk-ball-body"><circle r="17" fill="url(#pkBall)"/><path d="M0 -7 l6.7 4.9 -2.6 7.9 h-8.2 l-2.6 -7.9z" fill="#1b1640"/><path d="M0 -7 V-17 M6.7 -2.1 L16 -5.5 M4.1 5.8 L10 13.7 M-4.1 5.8 L-10 13.7 M-6.7 -2.1 L-16 -5.5" stroke="#1b1640" stroke-width="1.6"/></g>
     </g>
     <text class="pk-call" x="400" y="240" text-anchor="middle"></text>
   </svg>`);
@@ -137,7 +138,7 @@ export function mount(root: HTMLElement) {
 
   /* ------------------------------- Panel ------------------------------- */
   const bet = betInput('Ulog', 100);
-  const mainBtn = h('button.btn.btn-gold.btn-lg.btn-block', { type: 'button' }, 'Izađi na penal');
+  const mainBtn = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button' }, 'Izađi na penal');
   const info = h('p.muted.small.pk-info', 'Posle starta klikni deo gola.');
   const nextEl = h('b', mult(LADDER[0]));
   shell.panel.append(bet.el, mainBtn, h('hr'), h('div.stat-line', h('span.muted', 'Sledeći gol'), nextEl), info);
@@ -174,6 +175,7 @@ export function mount(root: HTMLElement) {
     mainBtn.textContent =
       phase === 'idle' ? 'Izađi na penal' : goals === 0 ? 'Izaberi ugao' : `Uzmi ${money(stake * current)}`;
     mainBtn.disabled = phase === 'busy' || (phase === 'aim' && goals === 0);
+    mainBtn.classList.toggle('cash', phase !== 'idle' && goals > 0);
     bet.disable(phase !== 'idle');
     targets.classList.toggle('live', phase === 'aim');
     nextEl.textContent = goals < SHOTS ? mult(LADDER[goals]) : '—';

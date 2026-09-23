@@ -1,6 +1,7 @@
 import { h, svg } from './dom';
 import { money, mult, round2, compact } from './format';
-import { store } from './store';
+import { store, type GameId } from './store';
+import { coinIcon, gameIcon } from './art';
 import { sfx } from './audio';
 
 /* ---------------------------------- Toast --------------------------------- */
@@ -86,7 +87,7 @@ export function betInput(label = 'Ulog', initial = 100): BetInput {
   const el = h(
     'div.bet',
     h('label.field-label', h('span', label), h('span.muted.small', 'žetoni')),
-    h('div.bet-row', h('span.bet-glyph', coinGlyph()), input, h('div.bet-mods', ...mods)),
+    h('div.bet-row', h('span.bet-glyph', coinIcon('bet-coin')), input, h('div.bet-mods', ...mods)),
     quick,
   );
 
@@ -104,12 +105,6 @@ export function betInput(label = 'Ulog', initial = 100): BetInput {
   };
 }
 
-export function coinGlyph() {
-  return svg(
-    `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="5.2" fill="none" stroke="currentColor" stroke-width=".9" stroke-dasharray="1.6 1.6"/><path d="M10 6.2c-1.3 1.9-3.3 3-3.3 4.9 0 1 .8 1.8 1.8 1.8.6 0 1-.2 1.3-.5-.1.8-.4 1.5-1 2h2.4c-.6-.5-.9-1.2-1-2 .3.3.7.5 1.3.5 1 0 1.8-.8 1.8-1.8 0-1.9-2-3-3.3-4.9z" fill="currentColor"/></svg>`,
-  );
-}
-
 /* ------------------------------- Game shell ------------------------------- */
 
 export interface Shell {
@@ -118,7 +113,7 @@ export interface Shell {
   stage: HTMLElement;
 }
 
-export function gameShell(o: { title: string; kicker: string; rtp: string; rules: string[]; extra?: string }): Shell {
+export function gameShell(o: { id: GameId; title: string; kicker: string; rtp: string; rules: string[]; extra?: string }): Shell {
   const rules = h(
     'details.rules',
     h('summary', 'Pravila i isplate'),
@@ -127,13 +122,13 @@ export function gameShell(o: { title: string; kicker: string; rtp: string; rules
   const panel = h('aside.panel');
   const stage = h('section.stage');
   const root = h(
-    'div.game',
+    'div.game.gm-' + o.id,
     h(
       'header.game-head',
       h(
-        'div',
-        h('p.kicker', o.kicker),
-        h('h1.game-title', o.title),
+        'div.game-id',
+        h('div.game-ic', gameIcon(o.id)),
+        h('div', h('a.back-link', { href: '#/' }, '← Salon'), h('h1.game-title', o.title), h('p.kicker', o.kicker)),
       ),
       h(
         'div.game-badges',

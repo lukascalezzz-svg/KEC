@@ -144,6 +144,7 @@ export function planFrame(style: Style, f: number[]) {
 
 export function mount(root: HTMLElement) {
   const shell = gameShell({
+    id: 'kuglanje',
     kicker: 'KEC Original',
     title: 'Kuglanje',
     rtp: '97%',
@@ -208,7 +209,7 @@ export function mount(root: HTMLElement) {
     );
   }
   renderStyle();
-  const rollBtn = h('button.btn.btn-gold.btn-lg.btn-block', { type: 'button' }, 'Baci kuglu', h('span.kbd', 'SPACE'));
+  const rollBtn = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button' }, 'Baci kuglu', h('span.kbd', 'SPACE'));
   shell.panel.append(bet.el, h('div', h('label.field-label', h('span', 'Stil bacanja')), seg), table, rollBtn);
 
   /* ------------------------------- State ------------------------------- */
@@ -274,18 +275,18 @@ export function mount(root: HTMLElement) {
     ctx.fill();
     const cy = y - r * 0.92;
     const g = ctx.createRadialGradient(x - r * 0.35, cy - r * 0.4, r * 0.1, x, cy, r);
-    g.addColorStop(0, '#6a5a3a');
-    g.addColorStop(0.45, '#2a2116');
-    g.addColorStop(1, '#0a0806');
+    g.addColorStop(0, '#9fdcff');
+    g.addColorStop(0.45, '#3f6dff');
+    g.addColorStop(1, '#1a1070');
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x, cy, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(212,178,106,.7)';
+    ctx.strokeStyle = 'rgba(255,255,255,.35)';
     ctx.lineWidth = Math.max(1, r * 0.06);
     ctx.stroke();
     // rupe za prste rotiraju sa kuglom
-    ctx.fillStyle = 'rgba(212,178,106,.9)';
+    ctx.fillStyle = '#0f0a3a';
     for (let i = 0; i < 3; i++) {
       const a = ball.spin + i * 0.55;
       const hx = x + Math.sin(a) * r * 0.45;
@@ -454,8 +455,8 @@ export function mount(root: HTMLElement) {
 
     // okruženje: tamno drvo i svetlo iznad staze
     const bg = g.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#0b0907');
-    bg.addColorStop(1, '#17110a');
+    bg.addColorStop(0, '#0b0826');
+    bg.addColorStop(1, '#1a1250');
     g.fillStyle = bg;
     g.fillRect(0, 0, W, H);
 
@@ -475,7 +476,7 @@ export function mount(root: HTMLElement) {
     // susedne staze u polumraku — scena ne sme da izgleda kao jedna traka u praznom
     for (const off of [-2.6, 2.6]) {
       quad(off - 1.3, off + 1.3, 0, 1.08);
-      g.fillStyle = '#0d0a07';
+      g.fillStyle = '#0c0a2a';
       g.fill();
       for (let i = 0; i < 39; i++) {
         const x0 = off - 1 + (2 * i) / 39;
@@ -496,14 +497,14 @@ export function mount(root: HTMLElement) {
     // razdelnici između staza
     for (const x of [-1.3, 1.25]) {
       quad(x, x + 0.05, 0, 1.08);
-      g.fillStyle = '#3a2e1c';
+      g.fillStyle = '#5a3cff';
       g.fill();
     }
     // kanali
     quad(-1.25, -1, 0, 1.08);
     const gut = g.createLinearGradient(0, 0, 0, H);
-    gut.addColorStop(0, '#1c1a17');
-    gut.addColorStop(1, '#2d2a25');
+    gut.addColorStop(0, '#1a1650');
+    gut.addColorStop(1, '#2a2270');
     g.fillStyle = gut;
     g.fill();
     quad(1, 1.25, 0, 1.08);
@@ -565,27 +566,32 @@ export function mount(root: HTMLElement) {
     g.fill();
     // jama i maska sa logom
     quad(-4, 4, 1.0, 1.08);
-    g.fillStyle = '#050403';
+    g.fillStyle = '#05031a';
     g.fill();
     const top = proj(0, 1.08).y;
     const mg = g.createLinearGradient(0, 0, 0, top);
-    mg.addColorStop(0, '#0c0a07');
-    mg.addColorStop(1, '#1a150e');
+    mg.addColorStop(0, '#0d0a2e');
+    mg.addColorStop(1, '#241a78');
     g.fillStyle = mg;
     g.fillRect(0, 0, W, top);
-    g.strokeStyle = 'rgba(212,178,106,.5)';
+    g.strokeStyle = 'rgba(56,214,255,.8)';
     g.lineWidth = 1;
     g.beginPath();
     g.moveTo(0, top - 0.5);
     g.lineTo(W, top - 0.5);
     g.stroke();
-    const tg = g.createLinearGradient(0, top - 96, 0, top - 60);
-    tg.addColorStop(0, '#f7e6b0');
-    tg.addColorStop(1, '#a37d3a');
+    // neon natpis
+    const tg = g.createLinearGradient(W / 2 - 200, 0, W / 2 + 200, 0);
+    tg.addColorStop(0, '#38d6ff');
+    tg.addColorStop(0.5, '#b48cff');
+    tg.addColorStop(1, '#ff3fa0');
     g.fillStyle = tg;
     g.textAlign = 'center';
-    g.font = '700 30px "Cormorant Garamond", serif';
-    g.fillText('K E C   ♠   L A N E S', W / 2, top - 66);
+    g.font = 'italic 900 38px "Exo 2 Variable", "Exo 2", sans-serif';
+    g.shadowColor = 'rgba(180,140,255,.9)';
+    g.shadowBlur = 18;
+    g.fillText('KEC ♠ LANES', W / 2, top - 60);
+    g.shadowBlur = 0;
     // vinjeta
     const vig = g.createRadialGradient(W / 2, H * 0.55, H * 0.3, W / 2, H * 0.55, W * 0.7);
     vig.addColorStop(0, 'rgba(0,0,0,0)');

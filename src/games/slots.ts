@@ -10,8 +10,8 @@ import { LINES, REELS, SYMBOLS, type Sym, evaluate, stopsFromFloats, windowAt } 
 const ICON: Record<Sym, string> = {
   W: `<rect x="14" y="8" width="72" height="84" rx="10" fill="#f6efe0" stroke="url(#sg)" stroke-width="4"/>
       <rect x="20" y="14" width="60" height="72" rx="6" fill="none" stroke="rgba(140,106,46,.35)"/>
-      <path d="M50 22c-7 11-20 17-20 28 0 7 5 11 11 11 3.5 0 6-1.4 8-3.6-.6 6-2.7 10.7-6.9 14.3h15.8c-4.2-3.6-6.3-8.3-6.9-14.3 2 2.2 4.5 3.6 8 3.6 6 0 11-4 11-11 0-11-13-17-20-28z" fill="#15120e"/>
-      <text x="50" y="86" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="11" letter-spacing="3" fill="#8c6a2e">KEC</text>`,
+      <path d="M50 22c-7 11-20 17-20 28 0 7 5 11 11 11 3.5 0 6-1.4 8-3.6-.6 6-2.7 10.7-6.9 14.3h15.8c-4.2-3.6-6.3-8.3-6.9-14.3 2 2.2 4.5 3.6 8 3.6 6 0 11-4 11-11 0-11-13-17-20-28z" fill="url(#spd)"/>
+      <text x="50" y="86" text-anchor="middle" font-family="Exo 2 Variable,Exo 2,sans-serif" font-weight="900" font-style="italic" font-size="12" letter-spacing="2" fill="#7a3cff">KEC</text>`,
   C: `<path d="M16 70 L12 30 L32 48 L50 18 L68 48 L88 30 L84 70 Z" fill="url(#sg)" stroke="#6b4e1c" stroke-width="2" stroke-linejoin="round"/>
       <rect x="16" y="70" width="68" height="12" rx="3" fill="url(#sg)" stroke="#6b4e1c" stroke-width="2"/>
       <circle cx="50" cy="56" r="6" fill="#b3263a"/><circle cx="32" cy="60" r="4" fill="#1f7a55"/><circle cx="68" cy="60" r="4" fill="#1f7a55"/>
@@ -19,19 +19,20 @@ const ICON: Record<Sym, string> = {
   D: `<path d="M28 20h44l18 20-40 46L10 40z" fill="#dff1f7"/>
       <path d="M28 20h44l-9 20H37z" fill="#ffffff"/><path d="M10 40h80L50 86z" fill="#a9d3e2"/><path d="M37 40h26L50 86z" fill="#c9e7f1"/>
       <path d="M28 20h44l18 20-40 46L10 40zM10 40h80M28 20l9 20 13-20 13 20 9-20M37 40l13 46 13-46" fill="none" stroke="url(#sg)" stroke-width="2.4" stroke-linejoin="round"/>`,
-  '7': `<text x="50" y="84" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="96" fill="#b3263a" stroke="url(#sg)" stroke-width="3" paint-order="stroke">7</text>`,
+  '7': `<text x="50" y="84" text-anchor="middle" font-family="Exo 2 Variable,Exo 2,sans-serif" font-weight="900" font-style="italic" font-size="90" fill="#ff2d5f" stroke="url(#sg)" stroke-width="4" paint-order="stroke">7</text>`,
   P: `<path d="M26 84 L22 46 A28 28 0 0 1 78 46 L74 84 L60 84 L63 48 A13 13 0 0 0 37 48 L40 84Z" fill="url(#sg)" stroke="#6b4e1c" stroke-width="2" stroke-linejoin="round"/>
       ${[[29, 74], [27, 60], [30, 44], [71, 74], [73, 60], [70, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#3a2a10"/>`).join('')}`,
-  H: `<circle cx="50" cy="50" r="38" fill="#1b1611" stroke="url(#sg)" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="50" fill="#d9384f">♥</text>`,
-  R: `<circle cx="50" cy="50" r="38" fill="#1b1611" stroke="url(#sg)" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="50" fill="#e6c579">♦</text>`,
-  T: `<circle cx="50" cy="50" r="38" fill="#1b1611" stroke="url(#sg)" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="50" fill="#3fbf87">♣</text>`,
+  H: `<circle cx="50" cy="50" r="38" fill="#241d66" stroke="url(#sg)" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="50" fill="#d9384f">♥</text>`,
+  R: `<circle cx="50" cy="50" r="38" fill="#241d66" stroke="url(#sg)" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="50" fill="#e6c579">♦</text>`,
+  T: `<circle cx="50" cy="50" r="38" fill="#241d66" stroke="url(#sg)" stroke-width="3"/><text x="50" y="68" text-anchor="middle" font-size="50" fill="#3fbf87">♣</text>`,
 };
 
-const DEFS = `<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b0"/><stop offset=".5" stop-color="#d8b86e"/><stop offset="1" stop-color="#8c6a2e"/></linearGradient></defs>`;
+const DEFS = `<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".45" stop-color="#ffc83d"/><stop offset="1" stop-color="#e07a00"/></linearGradient><linearGradient id="spd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#3f2ad6"/></linearGradient></defs>`;
 const LINE_COLORS = ['#f4dfa0', '#e0707e', '#7fdcaa', '#8fb8ff', '#d9a2ff', '#ffb36b', '#6be3e3', '#ff8fc2', '#c8e67a', '#ffffff'];
 
 export function mount(root: HTMLElement) {
   const shell = gameShell({
+    id: 'slotovi',
     kicker: 'Automat · 5 rolni · 10 linija',
     title: 'Zlatni kec',
     rtp: '95,8%',
@@ -61,7 +62,7 @@ export function mount(root: HTMLElement) {
   }
   const lineLayer = svg(`<svg class="sl-lines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg>`);
   const winLabel = h('div.sl-winlabel');
-  const marquee = h('div.sl-marquee', h('span', 'Z L A T N I'), h('b.gold-text', 'KEC'), h('span', '♠ ♥ ♦ ♣'));
+  const marquee = h('div.sl-marquee', h('span', 'ZLATNI'), h('b.grad-text', 'KEC'), h('span', '♠ ♥ ♦ ♣'));
   const lineMarkers = (side: 'l' | 'r') =>
     h(
       'div.sl-markers.' + side,
@@ -92,7 +93,7 @@ export function mount(root: HTMLElement) {
   /* ------------------------------- Panel ------------------------------- */
   const bet = betInput('Ukupan ulog', 100);
   const perLine = h('span.muted.small');
-  const spinBtn = h('button.btn.btn-gold.btn-lg.btn-block.sl-spin', { type: 'button' }, 'Zavrti', h('span.kbd', 'SPACE'));
+  const spinBtn = h('button.btn.btn-primary.btn-lg.btn-block.sl-spin', { type: 'button' }, 'Zavrti', h('span.kbd', 'SPACE'));
   let turbo = false;
   let autoLeft = 0;
   const turboBtn = h('button', { type: 'button' }, 'Turbo');

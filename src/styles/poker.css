@@ -1,7 +1,8 @@
 .vp-stage {
   background:
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212, 178, 106, 0.1), transparent 70%),
-    linear-gradient(180deg, #16120c, #0b0907);
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(138, 69, 255, 0.4), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(255, 63, 160, 0.18), transparent 70%),
+    linear-gradient(180deg, #221262, #120b3a);
   padding: 22px;
 }
 
@@ -13,11 +14,7 @@
 .vp-pay {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--line-2);
-  background: var(--line);
+  gap: 6px;
 }
 
 .vp-row {
@@ -26,24 +23,28 @@
   grid-template-rows: auto auto;
   column-gap: 8px;
   padding: 10px 14px;
-  background: #0d0b08;
-  transition: background 0.25s, box-shadow 0.25s;
+  border-radius: 14px;
+  background: rgba(8, 6, 25, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background 0.25s, box-shadow 0.25s, transform 0.4s var(--spring);
 }
 
 .vp-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ivory-2);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .vp-mult {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 20px;
-  font-weight: 700;
-  color: var(--gold);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--cyan);
   grid-row: span 2;
   align-self: center;
 }
@@ -54,7 +55,8 @@
 }
 
 .vp-row:first-child {
-  background: linear-gradient(180deg, #221a0e, #0d0b08);
+  background: linear-gradient(135deg, rgba(255, 200, 61, 0.22), rgba(8, 6, 25, 0.55));
+  box-shadow: inset 0 0 0 1px rgba(255, 200, 61, 0.35);
 }
 
 .vp-row:first-child .vp-mult {
@@ -66,12 +68,15 @@
 }
 
 .vp-row.on {
-  background: linear-gradient(180deg, rgba(212, 178, 106, 0.3), rgba(212, 178, 106, 0.12));
-  box-shadow: inset 0 0 0 1px var(--gold);
+  background: var(--grad-primary);
+  box-shadow: 0 0 24px -4px rgba(90, 80, 255, 0.9);
+  transform: scale(1.03);
 }
 
-.vp-row.on .vp-name {
-  color: var(--gold-hi);
+.vp-row.on .vp-mult,
+.vp-row.on .vp-val {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
 
 .vp-screen {
@@ -79,8 +84,8 @@
   padding: 36px 16px 22px;
   border-radius: 18px;
   background:
-    radial-gradient(ellipse 80% 70% at 50% 30%, #1a4a3a, #0e2a21 60%, #081912);
-  box-shadow: inset 0 0 0 1px rgba(212, 178, 106, 0.25), inset 0 20px 60px rgba(0, 0, 0, 0.45);
+    radial-gradient(ellipse 80% 70% at 50% 30%, #3b1f9a, #241266 60%, #150b44);
+  box-shadow: inset 0 0 0 1px rgba(180, 150, 255, 0.35), inset 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px -16px var(--violet);
 }
 
 .vp-cards {
@@ -120,21 +125,24 @@
 }
 
 .vp-slot.held .pcard {
-  transform: translateY(-12px);
+  transform: translateY(-14px);
+  filter: drop-shadow(0 0 14px rgba(34, 211, 154, 0.7));
 }
 
 .vp-held {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 4px 10px;
-  border-radius: 6px;
-  color: #1c1406;
-  background: var(--gold-grad);
+  border-radius: 8px;
+  color: #06301f;
+  background: var(--grad-cash);
+  box-shadow: 0 0 16px -4px var(--green);
   opacity: 0;
-  transform: translateY(-4px);
-  transition: 0.2s var(--ease);
+  transform: translateY(-6px) scale(0.7);
+  transition: 0.35s var(--spring);
 }
 
 .vp-slot.held .vp-held {
@@ -145,10 +153,11 @@
 .vp-status {
   margin-top: 18px;
   text-align: center;
-  font-family: var(--serif);
+  font-family: var(--display);
+  font-weight: 800;
   font-style: italic;
-  font-size: 26px;
-  color: rgba(243, 235, 221, 0.75);
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.8);
   min-height: 34px;
 }
 

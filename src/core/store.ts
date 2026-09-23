@@ -15,11 +15,19 @@ export interface BetRecord {
   note: string;
 }
 
+export interface GameRecord {
+  plays: number;
+  bestWin: number;
+  bestMult: number;
+}
+
 interface State {
   balance: number;
   history: BetRecord[];
   sound: boolean;
   lastRefill: number;
+  lastDaily: number;
+  records: Partial<Record<GameId, GameRecord>>;
   totals: { wagered: number; won: number; bets: number; best: number };
 }
 
@@ -28,6 +36,8 @@ export const START_BALANCE = 10_000;
 export const REFILL_AMOUNT = 5_000;
 export const REFILL_BELOW = 100;
 const HISTORY_CAP = 250;
+export const DAILY_AMOUNT = 1_000;
+export const DAILY_COOLDOWN = 24 * 60 * 60 * 1000;
 
 function load(): State {
   const fresh: State = {
@@ -35,6 +45,8 @@ function load(): State {
     history: [],
     sound: true,
     lastRefill: 0,
+    lastDaily: 0,
+    records: {},
     totals: { wagered: 0, won: 0, bets: 0, best: 0 },
   };
   try {
@@ -127,8 +139,29 @@ export const store = {
     if (state.history.length > HISTORY_CAP) state.history.length = HISTORY_CAP;
     state.totals.bets += 1;
     state.totals.best = Math.max(state.totals.best, full.payout - full.bet);
+    const r = (state.records[full.game] ??= { plays: 0, bestWin: 0, bestMult: 0 });
+    r.plays += 1;
+    r.bestWin = Math.max(r.bestWin, full.payout - full.bet);
+    if (full.bet > 0) r.bestMult = Math.max(r.bestMult, round2(full.payout / full.bet));
     emit();
     return full;
+  },
+
+  get records() {
+    return state.records;
+  },
+
+  /** Milisekunde do sledeće dnevne nagrade (0 = može odmah). */
+  get dailyIn() {
+    return Math.max(0, state.lastDaily + DAILY_COOLDOWN - Date.now());
+  },
+
+  claimDaily(): boolean {
+    if (this.dailyIn > 0) return false;
+    state.balance = round2(state.balance + DAILY_AMOUNT);
+    state.lastDaily = Date.now();
+    emit();
+    return true;
   },
 
   get canRefill() {
@@ -147,6 +180,7 @@ export const store = {
     Object.assign(state, load(), {
       balance: START_BALANCE,
       history: [],
+      records: {},
       totals: { wagered: 0, won: 0, bets: 0, best: 0 },
     });
     emit();

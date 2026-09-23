@@ -53,6 +53,7 @@ let lastBets: [string, number][] = [];
 
 export function mount(root: HTMLElement) {
   const shell = gameShell({
+    id: 'rulet',
     kicker: 'Sto · jedna nula',
     title: 'Evropski rulet',
     rtp: '97,3%',
@@ -194,9 +195,9 @@ export function mount(root: HTMLElement) {
   cell('low', '1–18', 'out', '5 / 2 / 6 / 4');
   cell('even', 'Par', 'out', '5 / 4 / 6 / 6');
   const diamond = (fill: string) =>
-    svg(`<svg class="rl-diamond" viewBox="0 0 40 22" aria-hidden="true"><path d="M20 1 39 11 20 21 1 11z" fill="${fill}" stroke="rgba(243,235,221,.85)" stroke-width="1.4"/></svg>`);
-  cell('red', diamond('#d9384f'), 'out', '5 / 6 / 6 / 8');
-  cell('black', diamond('#0c0a07'), 'out', '5 / 8 / 6 / 10');
+    svg(`<svg class="rl-diamond" viewBox="0 0 40 22" aria-hidden="true"><path d="M20 1 39 11 20 21 1 11z" fill="${fill}" stroke="#fff" stroke-width="1.6"/></svg>`);
+  cell('red', diamond('#ff4d6d'), 'out', '5 / 6 / 6 / 8');
+  cell('black', diamond('#1b1640'), 'out', '5 / 8 / 6 / 10');
   cell('odd', 'Nepar', 'out', '5 / 10 / 6 / 12');
   cell('high', '19–36', 'out', '5 / 12 / 6 / 14');
   cells.get('red')!.setAttribute('aria-label', 'Crveno');
@@ -259,8 +260,8 @@ export function mount(root: HTMLElement) {
       return b;
     }),
   );
-  const totalEl = h('b.gold-text', money(0));
-  const spinBtn = h('button.btn.btn-gold.btn-lg.btn-block', { type: 'button' }, 'Zavrti točak', h('span.kbd', 'SPACE'));
+  const totalEl = h('b.grad-text', money(0));
+  const spinBtn = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button' }, 'Zavrti točak', h('span.kbd', 'SPACE'));
   const undoBtn = h('button.btn.btn-sm', { type: 'button' }, 'Poništi');
   const clearBtn = h('button.btn.btn-sm', { type: 'button' }, 'Očisti');
   const dblBtn = h('button.btn.btn-sm', { type: 'button' }, 'Dupliraj');
@@ -312,7 +313,9 @@ export function mount(root: HTMLElement) {
   shell.stage.append(wheelWrap, h('div.rl-board-wrap', board));
 
   function renderStrip() {
+    readout.hidden = !lastNumbers.length;
     strip.replaceChildren(...lastNumbers.slice(0, 14).map((n, i) => h('span.rl-pill.' + colorOf(n) + (i === 0 ? '.first' : ''), String(n))));
+    if (!lastNumbers.length) strip.append(h('span.muted.small', 'Još nema brojeva. Postavi žetone i zavrti.'));
     const n = lastNumbers[0];
     if (n !== undefined) {
       readout.querySelector('.rl-read-n')!.textContent = String(n);
@@ -398,27 +401,27 @@ function renderWheel() {
   g.translate(cx, cx);
 
   // spoljni drveni obod
-  let grad = g.createRadialGradient(0, 0, 250, 0, 0, 358);
-  grad.addColorStop(0, '#2a1a0d');
-  grad.addColorStop(0.5, '#4a2d15');
-  grad.addColorStop(1, '#1a0f07');
+  let grad = g.createRadialGradient(-80, -120, 60, 0, 0, 360);
+  grad.addColorStop(0, '#6a4cff');
+  grad.addColorStop(0.55, '#3a22b0');
+  grad.addColorStop(1, '#170d5a');
   g.beginPath();
   g.arc(0, 0, 356, 0, Math.PI * 2);
   g.fillStyle = grad;
   g.fill();
-  ring(g, 356, 4, '#d4b26a');
-  ring(g, 336, 1.5, 'rgba(212,178,106,.6)');
+  ring(g, 356, 5, '#ffc83d');
+  ring(g, 336, 2, 'rgba(255,200,61,.7)');
 
   // staza lopte
   grad = g.createRadialGradient(0, 0, 270, 0, 0, 334);
-  grad.addColorStop(0, '#0f0c08');
-  grad.addColorStop(1, '#231a10');
+  grad.addColorStop(0, '#0b0826');
+  grad.addColorStop(1, '#1d1655');
   g.beginPath();
   g.arc(0, 0, 334, 0, Math.PI * 2);
   g.arc(0, 0, 272, 0, Math.PI * 2, true);
   g.fillStyle = grad;
   g.fill();
-  ring(g, 272, 2, 'rgba(212,178,106,.7)');
+  ring(g, 272, 2.5, '#ffc83d');
 
   // polja sa brojevima
   ORDER.forEach((n, i) => {
@@ -428,15 +431,15 @@ function renderWheel() {
     g.arc(0, 0, 272, a0, a1);
     g.arc(0, 0, 196, a1, a0, true);
     g.closePath();
-    g.fillStyle = n === 0 ? '#1d7a53' : RED.has(n) ? '#a11d2e' : '#15110d';
+    g.fillStyle = n === 0 ? '#16c98b' : RED.has(n) ? '#e8214d' : '#1b1640';
     g.fill();
-    g.strokeStyle = 'rgba(212,178,106,.8)';
+    g.strokeStyle = '#ffd86b';
     g.lineWidth = 1.5;
     g.stroke();
 
     g.save();
     g.rotate(i * step);
-    g.fillStyle = '#f6efe0';
+    g.fillStyle = '#ffffff';
     // canvas ne zna za lining brojeve, pa na točku koristimo sans
     g.font = '700 21px "Manrope Variable", Manrope, sans-serif';
     g.textAlign = 'center';
@@ -446,28 +449,28 @@ function renderWheel() {
   });
 
   // džepovi
-  ring(g, 236, 1.5, 'rgba(212,178,106,.8)');
+  ring(g, 236, 1.5, '#ffd86b');
   for (let i = 0; i < 37; i++) {
     const a = i * step - Math.PI / 2 - step / 2;
     g.beginPath();
     g.moveTo(Math.cos(a) * 196, Math.sin(a) * 196);
     g.lineTo(Math.cos(a) * 236, Math.sin(a) * 236);
-    g.strokeStyle = '#e6cb86';
+    g.strokeStyle = '#ffd86b';
     g.lineWidth = 3;
     g.stroke();
   }
 
   // unutrašnji konus
-  grad = g.createRadialGradient(-30, -40, 10, 0, 0, 196);
-  grad.addColorStop(0, '#6b4322');
-  grad.addColorStop(0.55, '#3b2412');
-  grad.addColorStop(1, '#1a0f07');
+  grad = g.createRadialGradient(-40, -50, 10, 0, 0, 196);
+  grad.addColorStop(0, '#8a6bff');
+  grad.addColorStop(0.5, '#4a2fd0');
+  grad.addColorStop(1, '#1c1270');
   g.beginPath();
   g.arc(0, 0, 196, 0, Math.PI * 2);
   g.fillStyle = grad;
   g.fill();
-  ring(g, 196, 3, '#d4b26a');
-  ring(g, 150, 1, 'rgba(212,178,106,.35)');
+  ring(g, 196, 4, '#ffc83d');
+  ring(g, 150, 1.5, 'rgba(255,255,255,.25)');
 
   // dijamanti na konusu
   for (let i = 0; i < 8; i++) {
@@ -479,16 +482,16 @@ function renderWheel() {
     g.lineTo(0, -154);
     g.lineTo(-7, -166);
     g.closePath();
-    g.fillStyle = '#d4b26a';
+    g.fillStyle = '#38d6ff';
     g.fill();
     g.restore();
   }
 
   // kupola sa krstom
   const gold = g.createLinearGradient(0, -60, 0, 60);
-  gold.addColorStop(0, '#f7e6b0');
-  gold.addColorStop(0.5, '#d8b86e');
-  gold.addColorStop(1, '#8c6a2e');
+  gold.addColorStop(0, '#fff1a8');
+  gold.addColorStop(0.5, '#ffc83d');
+  gold.addColorStop(1, '#e07a00');
   for (let i = 0; i < 4; i++) {
     g.save();
     g.rotate((i * Math.PI) / 2);

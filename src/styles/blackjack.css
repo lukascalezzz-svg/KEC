@@ -1,6 +1,7 @@
 .stage.felt {
   background:
-    radial-gradient(ellipse 90% 70% at 50% 40%, var(--felt-hi), var(--felt) 45%, var(--felt-lo) 100%);
+    radial-gradient(ellipse 70% 50% at 50% 42%, rgba(56, 214, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 90% 75% at 50% 40%, #138a70, #0b4f4f 45%, #06222c 100%);
 }
 
 .stage.felt::before {
@@ -20,7 +21,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.18), inset 0 0 120px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(120, 255, 220, 0.35), inset 0 0 0 10px rgba(0, 0, 0, 0.14), inset 0 0 120px rgba(0, 0, 0, 0.5);
 }
 
 .bj-table {
@@ -46,7 +47,9 @@
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 4px;
-  fill: rgba(232, 208, 150, 0.55);
+  font-family: var(--display);
+  font-weight: 800;
+  fill: rgba(150, 255, 225, 0.6);
 }
 
 .bj-shoe {
@@ -56,8 +59,8 @@
   width: 78px;
   height: 94px;
   border-radius: 10px 10px 6px 6px;
-  background: linear-gradient(180deg, #221c13, #0e0b07);
-  border: 1px solid rgba(212, 178, 106, 0.35);
+  background: linear-gradient(180deg, #3a2a9a, #1a1266);
+  border: 1px solid rgba(180, 160, 255, 0.5);
   box-shadow: 0 14px 20px rgba(0, 0, 0, 0.45);
   transform: perspective(300px) rotateX(18deg);
 }
@@ -70,9 +73,9 @@
   height: 58px;
   border-radius: 5px;
   background:
-    repeating-linear-gradient(45deg, rgba(212, 178, 106, 0.25) 0 1px, transparent 1px 6px),
-    #133a2d;
-  border: 3px solid #eadfc8;
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 7px),
+    linear-gradient(160deg, #7a3cff, #3f6dff);
+  border: 3px solid #fff;
 }
 
 .bj-shoe-card:nth-child(2) {
@@ -116,17 +119,21 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(243, 235, 221, 0.7);
+  font-family: var(--display);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .bj-total {
   min-width: 42px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(5, 12, 9, 0.7);
-  border: 1px solid rgba(212, 178, 106, 0.35);
-  color: var(--ivory);
-  font-size: 15px;
+  background: rgba(6, 20, 30, 0.8);
+  border: 0;
+  box-shadow: inset 0 0 0 2px rgba(120, 255, 220, 0.45);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 16px;
   letter-spacing: 0;
   text-align: center;
 }
@@ -143,8 +150,10 @@
 .bj-bet {
   padding: 4px 10px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(212, 178, 106, 0.3), rgba(212, 178, 106, 0.12));
-  color: var(--gold-hi);
+  background: var(--grad-text);
+  color: #5a2a00;
+  font-family: var(--display);
+  font-weight: 900;
   letter-spacing: 0;
   font-size: 13px;
 }
@@ -156,10 +165,11 @@
 }
 
 .bj-hint {
-  font-family: var(--serif);
+  font-family: var(--display);
+  font-weight: 800;
   font-style: italic;
   font-size: 26px;
-  color: rgba(243, 235, 221, 0.6);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .bj-hands {
@@ -177,8 +187,9 @@
 }
 
 .bj-hand.active {
-  border-color: rgba(212, 178, 106, 0.55);
-  background: rgba(212, 178, 106, 0.06);
+  border-color: rgba(120, 255, 220, 0.6);
+  background: rgba(120, 255, 220, 0.08);
+  box-shadow: 0 0 30px -10px rgba(120, 255, 220, 0.6);
 }
 
 .bj-res {
@@ -187,26 +198,40 @@
   left: 50%;
   transform: translate(-50%, -50%) rotate(-6deg);
   padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  border-radius: 12px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: rgba(10, 9, 7, 0.88);
-  border: 1px solid var(--line-2);
-  animation: stamp 0.35s var(--ease) both;
+  background: #1b1640;
+  border: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  animation: stamp 0.5s var(--spring) both;
   white-space: nowrap;
   z-index: 5;
 }
 
 .res-win .bj-res,
 .res-bj .bj-res {
-  color: var(--gold-hi);
-  border-color: var(--gold);
+  color: #06301f;
+  background: var(--grad-cash);
+}
+
+.res-bj .bj-res {
+  color: #5a2a00;
+  background: var(--grad-text);
+}
+
+.res-push .bj-res {
+  color: #fff;
+  background: var(--grad-primary);
 }
 
 .res-lose .bj-res {
-  color: var(--lose);
+  color: #fff;
+  background: linear-gradient(180deg, #ff6b86, #e0204a);
 }
 
 .res-lose .bj-cards {
@@ -221,7 +246,7 @@
 }
 
 .btn-row.live .btn:not(:disabled) {
-  border-color: rgba(212, 178, 106, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.6), 0 4px 0 #0e0a2a, 0 0 18px -6px var(--cyan);
 }
 
 @media (max-width: 620px) {

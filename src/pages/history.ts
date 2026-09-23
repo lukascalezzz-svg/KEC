@@ -31,7 +31,7 @@ export function renderHistory(host: HTMLElement) {
         'dl.session-stats.wide',
         h('div', h('dt', 'Ukupno uloženo'), h('dd', money(t.wagered))),
         h('div', h('dt', 'Ukupno isplaćeno'), h('dd', money(t.won))),
-        h('div', h('dt', 'Tvoj stvarni RTP'), h('dd.gold-text', t.wagered ? rtp.toFixed(1).replace('.', ',') + '%' : '—')),
+        h('div', h('dt', 'Tvoj stvarni RTP'), h('dd.grad-text', t.wagered ? rtp.toFixed(1).replace('.', ',') + '%' : '—')),
         h('div', h('dt', 'Broj opklada'), h('dd', whole(t.bets))),
       ),
       rows.length
@@ -61,7 +61,7 @@ export function renderHistory(host: HTMLElement) {
               ),
             ),
           )
-        : h('div.empty-ledger', h('p', 'Knjiga je prazna.'), h('a.btn.btn-gold', { href: '#/' }, 'Nazad u salon')),
+        : h('div.empty-ledger', h('p', 'Knjiga je prazna.'), h('a.btn.btn-primary', { href: '#/' }, 'Nazad u salon')),
     );
   };
   render();

@@ -1,59 +1,70 @@
 .pk-stage {
   display: grid;
   grid-template-rows: auto 1fr;
-  background: #07090a;
+  background: #0b4a3a;
 }
 
 .pk-ladder {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 12px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border-bottom: 1px solid var(--line);
-  background: rgba(10, 9, 7, 0.9);
+  gap: 8px;
+  background: linear-gradient(180deg, #16104a, #0a0a33);
 }
 
 .pk-ladder li {
   position: relative;
   display: grid;
   gap: 2px;
-  padding: 12px 16px;
-  transition: background 0.3s;
-}
-
-.pk-ladder li + li {
-  border-left: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background 0.3s, transform 0.4s var(--spring), box-shadow 0.3s;
 }
 
 .pk-step {
+  font-family: var(--display);
   font-size: 11px;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .pk-ladder b {
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--ivory-2);
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--text-2);
 }
 
 .pk-ladder li.next {
-  background: rgba(212, 178, 106, 0.1);
-  box-shadow: inset 0 -2px 0 var(--gold);
+  background: var(--grad-primary);
+  box-shadow: 0 0 22px -4px rgba(90, 80, 255, 0.9);
+  transform: translateY(-2px) scale(1.04);
 }
 
-.pk-ladder li.next b {
-  color: var(--gold-hi);
+.pk-ladder li.next b,
+.pk-ladder li.next .pk-step {
+  color: #fff;
+}
+
+.pk-ladder li.done {
+  background: linear-gradient(180deg, rgba(61, 255, 176, 0.25), rgba(61, 255, 176, 0.08));
+  box-shadow: inset 0 0 0 1px rgba(61, 255, 176, 0.5);
 }
 
 .pk-ladder li.done b {
-  background: var(--gold-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--win);
+}
+
+.pk-ladder li.miss {
+  background: linear-gradient(180deg, rgba(255, 77, 109, 0.3), rgba(255, 77, 109, 0.08));
+  box-shadow: inset 0 0 0 1px rgba(255, 77, 109, 0.6);
 }
 
 .pk-ladder li.done::after,
@@ -105,19 +116,20 @@
 }
 
 .pk-targets.live .pk-zone rect {
-  stroke: rgba(212, 178, 106, 0.18);
-  stroke-dasharray: 5 7;
+  stroke: rgba(56, 214, 255, 0.3);
+  stroke-dasharray: 6 8;
+  animation: dash 1.2s linear infinite;
 }
 
 .pk-targets.live .pk-zone circle,
 .pk-targets.live .pk-zone path {
-  stroke: rgba(212, 178, 106, 0.35);
+  stroke: rgba(56, 214, 255, 0.6);
 }
 
 .pk-targets.live .pk-zone:hover rect,
 .pk-targets.live .pk-zone:focus-visible rect {
-  fill: rgba(212, 178, 106, 0.12);
-  stroke: var(--gold);
+  fill: rgba(56, 214, 255, 0.18);
+  stroke: var(--cyan);
   stroke-dasharray: none;
 }
 
@@ -125,7 +137,25 @@
 .pk-targets.live .pk-zone:hover path,
 .pk-targets.live .pk-zone:focus-visible circle,
 .pk-targets.live .pk-zone:focus-visible path {
-  stroke: var(--gold-hi);
+  stroke: #fff;
+}
+
+.pk-targets.live .pk-zone:hover g {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aim 0.8s var(--spring) infinite alternate;
+}
+
+@keyframes aim {
+  to {
+    transform: scale(1.2) rotate(45deg);
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -28;
+  }
 }
 
 .pk-zone:focus {
@@ -137,30 +167,32 @@
 }
 
 .pk-call {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-style: italic;
-  font-weight: 700;
-  font-size: 72px;
-  letter-spacing: 0.04em;
+  font-weight: 900;
+  font-size: 76px;
+  letter-spacing: 0.02em;
   paint-order: stroke;
-  stroke: rgba(0, 0, 0, 0.6);
-  stroke-width: 6px;
+  stroke: #1b1640;
+  stroke-width: 10px;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .pk-call.goal {
-  fill: #f4dfa0;
-  animation: callIn 0.5s var(--ease);
+  fill: #ffd452;
+  animation: callIn 0.6s var(--spring);
 }
 
 .pk-call.miss {
-  fill: #e0707e;
-  animation: callIn 0.5s var(--ease);
+  fill: #ff6b86;
+  animation: callIn 0.6s var(--spring);
 }
 
 @keyframes callIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: scale(0.3) rotate(-8deg);
   }
 }
 

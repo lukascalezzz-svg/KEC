@@ -37,6 +37,7 @@ const isBlackjack = (cards: Card[]) => cards.length === 2 && score(cards).total 
 
 export function mount(root: HTMLElement) {
   const shell = gameShell({
+    id: 'blackjack',
     kicker: 'Sto · beskonačan špil',
     title: 'Blackjack',
     rtp: '99,4%',
@@ -56,8 +57,8 @@ export function mount(root: HTMLElement) {
   /* ------------------------------- Stage -------------------------------- */
   const arc = svg(`<svg class="bj-arc" viewBox="0 0 800 200" aria-hidden="true">
     <path id="bjArc" d="M60 40 Q400 230 740 40" fill="none"/>
-    <path d="M40 30 Q400 250 760 30" fill="none" stroke="rgba(212,178,106,.35)" stroke-width="1"/>
-    <path d="M40 38 Q400 258 760 38" fill="none" stroke="rgba(212,178,106,.18)" stroke-width="1"/>
+    <path d="M40 30 Q400 250 760 30" fill="none" stroke="rgba(120,255,220,.4)" stroke-width="1"/>
+    <path d="M40 38 Q400 258 760 38" fill="none" stroke="rgba(120,255,220,.2)" stroke-width="1"/>
     <text><textPath href="#bjArc" startOffset="50%" text-anchor="middle">BLACKJACK PLAĆA 3 NA 2 · DILER STAJE NA SVIH 17</textPath></text>
   </svg>`);
   const dealerCards = h('div.bj-cards');
@@ -72,7 +73,7 @@ export function mount(root: HTMLElement) {
 
   /* ------------------------------- Panel -------------------------------- */
   const bet = betInput('Ulog', 100);
-  const dealBtn = h('button.btn.btn-gold.btn-lg.btn-block', { type: 'button' }, 'Podeli karte', h('span.kbd', 'SPACE'));
+  const dealBtn = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button' }, 'Podeli karte', h('span.kbd', 'SPACE'));
   const hitBtn = h('button.btn', { type: 'button' }, 'Karta', h('span.kbd', 'H'));
   const standBtn = h('button.btn', { type: 'button' }, 'Stoj', h('span.kbd', 'S'));
   const dblBtn = h('button.btn', { type: 'button' }, 'Dupliraj', h('span.kbd', 'D'));

@@ -49,6 +49,7 @@ export function evaluate(cards: Card[]): HandId {
 
 export function mount(root: HTMLElement) {
   const shell = gameShell({
+    id: 'poker',
     kicker: 'Automat · Jacks or Better 9/6',
     title: 'Video poker',
     rtp: '99,5%',
@@ -87,7 +88,7 @@ export function mount(root: HTMLElement) {
   const status = h('div.vp-status', 'Postavi ulog i podeli.');
   shell.stage.append(h('div.vp-machine', payTable, h('div.vp-screen', slots, status)));
 
-  const actionBtn = h('button.btn.btn-gold.btn-lg.btn-block', { type: 'button' }, 'Podeli', h('span.kbd', 'SPACE'));
+  const actionBtn = h('button.btn.btn-primary.btn-lg.btn-block', { type: 'button' }, 'Podeli', h('span.kbd', 'SPACE'));
   const holdInfo = h('b', '0 / 5');
   shell.panel.append(bet.el, actionBtn, h('hr'), h('div.stat-line', h('span.muted', 'Zadržano'), holdInfo));
 

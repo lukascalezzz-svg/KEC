@@ -74,7 +74,7 @@ export async function openFairModal() {
           ),
         ),
         h(
-          'button.btn.btn-gold',
+          'button.btn.btn-primary',
           {
             type: 'button',
             onclick: async () => {
