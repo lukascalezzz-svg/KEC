@@ -1,0 +1,161 @@
+.bw-stage {
+  background: #0b0907;
+}
+
+.bw-wrap {
+  position: relative;
+}
+
+.bw-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 560;
+}
+
+.bw-hud {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.bw-frame {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  min-width: 132px;
+  border: 1px solid rgba(212, 178, 106, 0.55);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(10, 9, 7, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.bw-frame-n {
+  padding: 6px 10px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-self: center;
+}
+
+.bw-boxes {
+  display: flex;
+  justify-self: end;
+}
+
+.bw-box {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  border-left: 1px solid rgba(212, 178, 106, 0.4);
+  border-bottom: 1px solid rgba(212, 178, 106, 0.4);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.bw-total {
+  grid-column: 1 / -1;
+  padding: 4px 12px 8px;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 42px;
+}
+
+.bw-frame.strike,
+.bw-frame.spare {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px rgba(212, 178, 106, 0.35);
+}
+
+.bw-frame.strike .bw-total,
+.bw-frame.spare .bw-total,
+.bw-frame.strike .bw-box,
+.bw-frame.spare .bw-box {
+  color: var(--gold-hi);
+}
+
+.bw-verdict {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ivory);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.bw-verdict:not(:empty) {
+  animation: callIn 0.5s var(--ease);
+}
+
+@keyframes callIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.bw-table {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bw-row {
+  display: grid;
+  grid-template-columns: 1fr auto 64px;
+  gap: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  align-items: baseline;
+}
+
+.bw-row + .bw-row {
+  border-top: 1px solid var(--line);
+}
+
+.bw-row b {
+  text-align: right;
+  font-size: 15px;
+  color: var(--gold-hi);
+}
+
+.bw-row.zero b {
+  color: var(--muted);
+}
+
+.bw-row:first-child {
+  background: rgba(212, 178, 106, 0.07);
+}
+
+@media (max-width: 620px) {
+  .bw-hud {
+    left: 10px;
+    bottom: 10px;
+    gap: 10px;
+  }
+  .bw-frame {
+    min-width: 100px;
+  }
+  .bw-box {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+  .bw-total {
+    font-size: 24px;
+    min-height: 30px;
+  }
+  .bw-verdict {
+    font-size: 22px;
+  }
+}

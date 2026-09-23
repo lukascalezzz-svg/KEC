@@ -1,0 +1,180 @@
+.mn-stage {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(212, 178, 106, 0.08), transparent 70%),
+    linear-gradient(180deg, #15110c, #0a0907);
+}
+
+.mn-hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.mn-hud > div {
+  display: grid;
+  gap: 2px;
+  padding: 14px 20px;
+}
+
+.mn-hud > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.mn-hud span {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mn-hud b {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mn-hud.live > div:first-child b,
+.mn-hud.live > div:last-child b {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mn-board {
+  display: grid;
+  place-items: center;
+  padding: 28px 18px 32px;
+}
+
+.mn-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(6px, 1.2vw, 12px);
+  width: min(100%, 520px);
+}
+
+.mn-tile {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 0;
+  padding: 0;
+  background:
+    linear-gradient(180deg, #2b251c, #1b1711);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.08),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.35),
+    0 6px 12px -4px rgba(0, 0, 0, 0.6);
+  transition: transform 0.18s var(--ease), background 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.mn-tile::after {
+  /* mali zlatni romb u sredini zatvorenog polja */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16%;
+  height: 16%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid rgba(212, 178, 106, 0.3);
+  transition: 0.2s;
+}
+
+.mn-grid.live .mn-tile:not(.open) {
+  cursor: pointer;
+}
+
+.mn-grid.live .mn-tile:not(.open):hover {
+  transform: translateY(-3px);
+  background: linear-gradient(180deg, #3a3124, #221c14);
+}
+
+.mn-grid.live .mn-tile:not(.open):hover::after {
+  border-color: var(--gold);
+  background: rgba(212, 178, 106, 0.2);
+}
+
+.mn-grid.fresh .mn-tile {
+  animation: tileIn 0.45s var(--ease) var(--d) both;
+}
+
+@keyframes tileIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0.2;
+  }
+}
+
+.mn-tile.open {
+  background: #0c0a07;
+  box-shadow: inset 0 0 0 1px rgba(212, 178, 106, 0.18), inset 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+.mn-tile.open::after {
+  display: none;
+}
+
+.mn-face {
+  position: absolute;
+  inset: 18%;
+  display: grid;
+  place-items: center;
+}
+
+.mn-face svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mn-tile.gem:not(.ghost) .mn-face {
+  animation: pop 0.4s var(--ease);
+}
+
+.mn-tile.gem:not(.ghost) {
+  box-shadow: inset 0 0 0 1px rgba(212, 178, 106, 0.55), 0 0 22px -6px rgba(244, 223, 160, 0.55);
+}
+
+.mn-tile.mine.hit {
+  background: radial-gradient(circle, #5e0f1c, #1a0508);
+  box-shadow: inset 0 0 0 2px var(--ruby-hi), 0 0 30px rgba(217, 56, 79, 0.6);
+}
+
+.mn-tile.mine.hit .mn-face {
+  animation: pop 0.35s var(--ease);
+}
+
+.mn-tile.ghost .mn-face {
+  opacity: 0.28;
+  transform: scale(0.8);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.3) rotate(-12deg);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 520px) {
+  .mn-hud > div {
+    padding: 10px 12px;
+  }
+  .mn-hud b {
+    font-size: 21px;
+  }
+  .mn-hud span {
+    font-size: 9px;
+  }
+  .mn-tile {
+    border-radius: 10px;
+  }
+}

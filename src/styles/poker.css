@@ -1,0 +1,176 @@
+.vp-stage {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212, 178, 106, 0.1), transparent 70%),
+    linear-gradient(180deg, #16120c, #0b0907);
+  padding: 22px;
+}
+
+.vp-machine {
+  display: grid;
+  gap: 18px;
+}
+
+.vp-pay {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: var(--line);
+}
+
+.vp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  padding: 10px 14px;
+  background: #0d0b08;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.vp-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ivory-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vp-mult {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  grid-row: span 2;
+  align-self: center;
+}
+
+.vp-val {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.vp-row:first-child {
+  background: linear-gradient(180deg, #221a0e, #0d0b08);
+}
+
+.vp-row:first-child .vp-mult {
+  font-size: 26px;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vp-row.on {
+  background: linear-gradient(180deg, rgba(212, 178, 106, 0.3), rgba(212, 178, 106, 0.12));
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.vp-row.on .vp-name {
+  color: var(--gold-hi);
+}
+
+.vp-screen {
+  position: relative;
+  padding: 36px 16px 22px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 30%, #1a4a3a, #0e2a21 60%, #081912);
+  box-shadow: inset 0 0 0 1px rgba(212, 178, 106, 0.25), inset 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.vp-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 18px);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.vp-slot {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.vp-cards.can-hold .vp-slot {
+  cursor: pointer;
+}
+
+.vp-slot .pcard {
+  /* karta se skalira sa kolonom: sve mere unutar karte idu preko cqw */
+  width: 100%;
+  max-width: 128px;
+  container-type: inline-size;
+  --w: 100cqw;
+  transition: transform 0.25s var(--ease);
+}
+
+.vp-cards.can-hold .vp-slot:hover .pcard {
+  transform: translateY(-4px);
+}
+
+.vp-slot.held .pcard {
+  transform: translateY(-12px);
+}
+
+.vp-held {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #1c1406;
+  background: var(--gold-grad);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: 0.2s var(--ease);
+}
+
+.vp-slot.held .vp-held {
+  opacity: 1;
+  transform: none;
+}
+
+.vp-status {
+  margin-top: 18px;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 26px;
+  color: rgba(243, 235, 221, 0.75);
+  min-height: 34px;
+}
+
+@media (max-width: 620px) {
+  .vp-stage {
+    padding: 12px;
+  }
+  .vp-pay {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vp-row {
+    padding: 8px 10px;
+  }
+  .vp-screen {
+    padding: 24px 8px 16px;
+  }
+  .vp-held {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    padding: 3px 6px;
+  }
+  .vp-status {
+    font-size: 20px;
+  }
+}
