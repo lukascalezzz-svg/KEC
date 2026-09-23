@@ -293,7 +293,8 @@
     border-radius: 18px;
   }
   .sl-window {
-    grid-template-columns: 0 minmax(0, 1fr) 0;
+    /* oznake linija su sakrivene, pa staklo mora da zauzme jedinu kolonu */
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
   .sl-markers {

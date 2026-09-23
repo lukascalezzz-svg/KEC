@@ -3,7 +3,7 @@ import { h, svg, wait } from '../core/dom';
 import { draw } from '../core/fair';
 import { store } from '../core/store';
 import { money, whole } from '../core/format';
-import { betInput, celebrate, ensureFunds, gameShell, toast } from '../core/ui';
+import { betInput, celebrate, ensureFunds, gameShell, toast, quickBar } from '../core/ui';
 import { sfx } from '../core/audio';
 import { LINES, REELS, SYMBOLS, type Sym, evaluate, stopsFromFloats, windowAt } from '../logic/slots';
 
@@ -171,6 +171,7 @@ export function mount(root: HTMLElement) {
     const stake = bet.value;
     if (!ensureFunds(stake)) {
       autoLeft = 0;
+      spinBtn.firstChild!.textContent = 'Zavrti';
       return;
     }
     busy = true;
@@ -270,6 +271,7 @@ export function mount(root: HTMLElement) {
     }
   };
   document.addEventListener('keydown', onKey);
+  quickBar(shell.root, [spinBtn]);
 
   return () => {
     alive = false;

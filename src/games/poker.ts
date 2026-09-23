@@ -5,7 +5,7 @@ import { PAYTABLE, evaluate, type HandId } from '../logic/poker';
 import { draw, shuffle } from '../core/fair';
 import { store } from '../core/store';
 import { money } from '../core/format';
-import { betInput, celebrate, ensureFunds, gameShell } from '../core/ui';
+import { betInput, celebrate, ensureFunds, gameShell, quickBar } from '../core/ui';
 import { sfx } from '../core/audio';
 
 export function mount(root: HTMLElement) {
@@ -171,6 +171,7 @@ export function mount(root: HTMLElement) {
     } else if (/^[1-5]$/.test(e.key)) toggleHold(Number(e.key) - 1);
   };
   document.addEventListener('keydown', onKey);
+  quickBar(shell.root, [actionBtn]);
   const unsub = store.subscribe(() => phase === 'idle' && syncPay());
   syncPay();
   sync();

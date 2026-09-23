@@ -5,7 +5,7 @@ import { cardValue, score, isBlackjack, cardFromFloat, resolveHand, dealerHits }
 import { draw } from '../core/fair';
 import { store } from '../core/store';
 import { money } from '../core/format';
-import { betInput, celebrate, ensureFunds, gameShell, toast } from '../core/ui';
+import { betInput, celebrate, ensureFunds, gameShell, toast, quickBar } from '../core/ui';
 import { sfx } from '../core/audio';
 
 interface Hand {
@@ -341,6 +341,7 @@ export function mount(root: HTMLElement) {
     else if (k === 'p' && !splitBtn.disabled) void split();
   };
   document.addEventListener('keydown', onKey);
+  quickBar(shell.root, [dealBtn, hitBtn, standBtn, dblBtn, splitBtn]);
   const unsub = store.subscribe(sync);
   sync();
 

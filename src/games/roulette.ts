@@ -3,7 +3,7 @@ import { h, svg, tween } from '../core/dom';
 import { draw } from '../core/fair';
 import { store } from '../core/store';
 import { money } from '../core/format';
-import { CHIP_VALUES, celebrate, chip, ensureFunds, gameShell, toast } from '../core/ui';
+import { CHIP_VALUES, celebrate, chip, ensureFunds, gameShell, toast, quickBar } from '../core/ui';
 import { sfx } from '../core/audio';
 import { ORDER, RED, colorOf, colorName, covers, returnFor } from '../logic/roulette';
 
@@ -355,6 +355,7 @@ export function mount(root: HTMLElement) {
   };
   document.addEventListener('keydown', onKey);
   renderChips();
+  quickBar(shell.root, [spinBtn]);
 
   return () => {
     alive = false;

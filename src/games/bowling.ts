@@ -4,7 +4,7 @@ import { draw } from '../core/fair';
 import { store } from '../core/store';
 import { mult } from '../core/format';
 import { STYLES, LABEL, PINS, planFrame } from '../logic/bowling';
-import { betInput, celebrate, ensureFunds, gameShell } from '../core/ui';
+import { betInput, celebrate, ensureFunds, gameShell, quickBar } from '../core/ui';
 import { sfx } from '../core/audio';
 
 /* ------------------------------ Geometrija ------------------------------ */
@@ -319,6 +319,7 @@ export function mount(root: HTMLElement) {
   }
 
   rollBtn.addEventListener('click', () => void play());
+  quickBar(shell.root, [rollBtn]);
   const onKey = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement).closest('input, .modal')) return;
     if (e.key === ' ') {

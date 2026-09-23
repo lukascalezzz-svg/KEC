@@ -198,3 +198,38 @@ export function ensureFunds(amount: number): boolean {
   }
   return true;
 }
+
+/* ------------------------------- Quick bar -------------------------------- */
+
+/**
+ * Na telefonu je panel ispod stola, pa bi igrač skrolovao za svaku rundu.
+ * Traka pri dnu ekrana preslikava glavna dugmad (tekst, stanje, boju) i pojavljuje se
+ * samo dok originali nisu vidljivi. Klik na kopiju klikće original.
+ */
+export function quickBar(host: HTMLElement, sources: HTMLButtonElement[]) {
+  const bar = h('div.quickbar.off');
+  const proxies = sources.map((src) => {
+    const b = h('button', { type: 'button', tabindex: '-1', 'aria-hidden': 'true' });
+    b.addEventListener('click', () => src.click());
+    bar.append(b);
+    return b;
+  });
+  const label = (s: HTMLButtonElement) => (s.firstChild?.nodeType === Node.TEXT_NODE ? s.firstChild.textContent : s.textContent) ?? '';
+  const sync = () => {
+    const enabled = sources.filter((s) => !s.disabled);
+    const visible = enabled.length ? enabled : sources.slice(0, 1);
+    proxies.forEach((p, i) => {
+      const s = sources[i];
+      p.hidden = !visible.includes(s);
+      p.className = s.className.replace(/\bbtn-(block|lg)\b/g, '') + ' qb';
+      p.disabled = s.disabled;
+      p.textContent = label(s).trim();
+    });
+  };
+  const mo = new MutationObserver(sync);
+  for (const s of sources) mo.observe(s, { attributes: true, childList: true, characterData: true, subtree: true });
+  const io = new IntersectionObserver(([e]) => bar.classList.toggle('off', e.isIntersecting), { threshold: 0.6 });
+  io.observe(sources[0]);
+  sync();
+  host.append(bar);
+}

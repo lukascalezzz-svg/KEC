@@ -3,7 +3,7 @@ import { h, svg, tween, wait, easeOutCubic, easeInOutCubic } from '../core/dom';
 import { draw } from '../core/fair';
 import { store } from '../core/store';
 import { money, mult, plural } from '../core/format';
-import { betInput, celebrate, ensureFunds, gameShell } from '../core/ui';
+import { betInput, celebrate, ensureFunds, gameShell, quickBar } from '../core/ui';
 import { sfx } from '../core/audio';
 import { SHOTS, LADDER } from '../logic/penalty';
 
@@ -312,6 +312,7 @@ export function mount(root: HTMLElement) {
   });
 
   sync();
+  quickBar(shell.root, [mainBtn]);
   return () => {
     alive = false;
     sync();

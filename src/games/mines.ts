@@ -3,7 +3,7 @@ import { h, svg, wait } from '../core/dom';
 import { draw, shuffle } from '../core/fair';
 import { store } from '../core/store';
 import { money, mult, plural } from '../core/format';
-import { betInput, celebrate, ensureFunds, gameShell } from '../core/ui';
+import { betInput, celebrate, ensureFunds, gameShell, quickBar } from '../core/ui';
 import { sfx } from '../core/audio';
 import { TILES, minesMultiplier } from '../logic/mines';
 
@@ -215,6 +215,7 @@ export function mount(root: HTMLElement) {
 
   setMines(3);
   sync();
+  quickBar(shell.root, [startBtn, randomBtn]);
   return () => {
     alive = false;
     sync();
