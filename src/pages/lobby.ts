@@ -131,7 +131,7 @@ export function renderLobby(host: HTMLElement) {
   const actions = h(
     'section.atiles',
     h('button.atile.a-rec', { type: 'button', onclick: openRecords }, trophyIcon(), h('b', 'Rekordi'), h('span', 'Tvoji najveći dobici')),
-    h('button.atile.a-daily', { type: 'button', onclick: openDaily }, giftIcon(), h('b', 'Dnevna nagrada'), dailySub),
+    h('button.atile.a-daily', { type: 'button', onclick: openDaily }, h('i.dot', { 'aria-hidden': 'true' }), giftIcon(), h('b', 'Dnevna nagrada'), dailySub),
     h('button.atile.a-help', { type: 'button', onclick: openHowTo }, helpIcon(), h('b', 'Kako se igra'), h('span', 'Pravila za 30 sekundi')),
   );
   const tickDaily = () => {
@@ -189,6 +189,29 @@ export function renderLobby(host: HTMLElement) {
     renderSession();
     tickDaily();
   });
+
+  // 3D nagib koji prati kursor, samo na uređajima sa mišem
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine) {
+    host.addEventListener('pointermove', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>('.gtile, .atile');
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      t.style.setProperty('--ry', `${(x - 0.5) * 10}deg`);
+      t.style.setProperty('--rx', `${(0.5 - y) * 8}deg`);
+      t.style.setProperty('--gx', `${x * 100}%`);
+      t.style.setProperty('--gy', `${y * 100}%`);
+    });
+    host.addEventListener('pointerout', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>('.gtile, .atile');
+      if (t && !t.contains(e.relatedTarget as Node)) {
+        t.style.removeProperty('--rx');
+        t.style.removeProperty('--ry');
+      }
+    });
+  }
 
   host.append(banner, games, actions, session);
   return () => {

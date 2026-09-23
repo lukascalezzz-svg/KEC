@@ -256,3 +256,21 @@ export function shieldIcon() {
       <ellipse cx="36" cy="26" rx="10" ry="5" fill="url(#shine)"/>
     </g></svg>`);
 }
+
+export function clockIcon() {
+  return mk(`<svg class="ricon" viewBox="0 0 100 100" aria-hidden="true"><defs>${DEFS}
+    <radialGradient id="face" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d4ff"/></radialGradient></defs>
+    <g filter="url(#ds)">
+      <circle cx="50" cy="52" r="38" fill="#b35a00"/>
+      <circle cx="50" cy="50" r="38" fill="url(#goldg)"/>
+      <circle cx="50" cy="50" r="30" fill="url(#face)"/>
+      ${Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        const r1 = i % 3 ? 25 : 22;
+        return `<line x1="${(50 + Math.sin(a) * r1).toFixed(1)}" y1="${(50 - Math.cos(a) * r1).toFixed(1)}" x2="${(50 + Math.sin(a) * 28).toFixed(1)}" y2="${(50 - Math.cos(a) * 28).toFixed(1)}" stroke="#2a1f7a" stroke-width="${i % 3 ? 1.5 : 3}" stroke-linecap="round"/>`;
+      }).join('')}
+      <path d="M50 50 V30 M50 50 L64 58" stroke="#7a3cff" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="4" fill="#ff3fa0"/>
+      <ellipse cx="36" cy="30" rx="10" ry="5" fill="url(#shine)" transform="rotate(-30 36 30)"/>
+    </g></svg>`);
+}

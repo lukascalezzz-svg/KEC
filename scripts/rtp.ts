@@ -2,7 +2,7 @@
  * Proračun RTP-a za igre čiji se RTP ne vidi na prvi pogled.
  * Pokretanje: npm test
  */
-import { REELS, evaluateLine, evaluate, windowAt, type Sym } from '../src/games/slotsLogic.ts';
+import { REELS, evaluateLine, evaluate, windowAt, type Sym } from '../src/logic/slots.ts';
 
 const SYMS: Sym[] = ['W', 'C', 'D', '7', 'P', 'H', 'R', 'T'];
 

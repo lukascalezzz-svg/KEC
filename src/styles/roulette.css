@@ -309,3 +309,34 @@
     font-size: 64px;
   }
 }
+
+/* Uspravni sto za telefon: 0 gore, brojevi u tri kolone, spoljne opklade levo */
+.rl-board.vertical {
+  grid-template-columns: 0.8fr 0.8fr repeat(3, 1fr);
+  grid-template-rows: 46px repeat(12, 44px) 44px;
+  min-width: 0;
+}
+
+.rl-board.vertical .rl-cell.out:not(.col) .rl-lbl {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.rl-board.vertical .rl-diamond {
+  width: 22px;
+  height: 36px;
+  transform: rotate(90deg);
+}
+
+.rl-board.vertical .rl-cell.red .rl-lbl,
+.rl-board.vertical .rl-cell.black .rl-lbl {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+
+.rl-board.vertical .rl-cell.zero .rl-lbl {
+  font-size: 24px;
+}

@@ -5,16 +5,7 @@ import { store } from '../core/store';
 import { money, mult, plural } from '../core/format';
 import { betInput, celebrate, ensureFunds, gameShell } from '../core/ui';
 import { sfx } from '../core/audio';
-
-const TILES = 25;
-const EDGE = 0.99;
-
-/** Fer množilac posle k sigurnih polja uz m mina, sa 1% prednosti kuće. */
-export function minesMultiplier(mines: number, picks: number) {
-  let m = 1;
-  for (let i = 0; i < picks; i++) m *= (TILES - i) / (TILES - mines - i);
-  return picks === 0 ? 1 : Math.floor(EDGE * m * 100) / 100;
-}
+import { TILES, minesMultiplier } from '../logic/mines';
 
 const gemSvg = () =>
   svg(`<svg viewBox="0 0 64 64" class="mn-gem" aria-hidden="true">
@@ -56,7 +47,7 @@ export function mount(root: HTMLElement) {
   shell.stage.classList.add('mn-stage');
 
   /* ------------------------------- Board ------------------------------- */
-  const grid = h('div.mn-grid', { role: 'grid', 'aria-label': 'Tabla sa minama' });
+  const grid = h('div.mn-grid', { role: 'group', 'aria-label': 'Tabla sa minama' });
   const tiles: HTMLButtonElement[] = [];
   for (let i = 0; i < TILES; i++) {
     const t = h('button.mn-tile', { type: 'button', 'aria-label': `Polje ${i + 1}` }, h('span.mn-face'));

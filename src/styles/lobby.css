@@ -377,11 +377,30 @@
     inset 0 0 0 1px rgba(255, 255, 255, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     0 14px 30px -16px color-mix(in srgb, var(--a) 90%, transparent);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.45s var(--spring), box-shadow 0.3s;
-  animation: tileIn 0.7s var(--spring) both;
+  animation: tileIn 0.7s var(--spring) backwards;
   animation-delay: calc(var(--i) * 60ms);
   overflow: hidden;
   isolation: isolate;
+}
+
+.gtile::after,
+.atile::after {
+  /* odsjaj svetla koji prati kursor */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.gtile:hover::after,
+.atile:hover::after {
+  opacity: 1;
 }
 
 .gtile::before {
@@ -402,7 +421,8 @@
 }
 
 .gtile:hover {
-  transform: translateY(-6px) scale(1.02);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.02);
+  transition: transform 0.2s var(--ease), box-shadow 0.3s;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
@@ -626,8 +646,13 @@
   pointer-events: none;
 }
 
+.atile {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
 .atile:hover {
-  transform: translateY(-5px) scale(1.02);
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) scale(1.02);
+  transition: transform 0.2s var(--ease);
 }
 
 .atile:active {
@@ -672,9 +697,13 @@
   --b: #5a3cd6;
 }
 
-.a-daily.ready::after {
+.a-daily .dot {
+  display: none;
+}
+
+.a-daily.ready .dot {
   /* crvena tačka: nagrada čeka */
-  content: '';
+  display: block;
   position: absolute;
   top: 14px;
   right: 14px;
@@ -1099,4 +1128,24 @@
   .lobby-sec {
     margin-top: 30px;
   }
+}
+
+.ledger-game {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ledger-game svg {
+  width: 34px;
+  height: 34px;
+  margin: -6px 0;
+}
+
+.empty-ledger .small {
+  font-family: var(--sans);
+  font-weight: 500;
+  max-width: 420px;
+  text-align: center;
 }

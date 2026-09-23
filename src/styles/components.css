@@ -1589,3 +1589,167 @@
     margin-bottom: 14px;
   }
 }
+
+/* ============================ Footer linkovi ============================= */
+
+.footer-side {
+  display: grid;
+  gap: 12px;
+  justify-items: end;
+  text-align: right;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 18px;
+}
+
+.footer-links a,
+.footer-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .footer-side {
+    justify-items: start;
+    text-align: left;
+  }
+  .footer-links {
+    justify-content: flex-start;
+  }
+}
+
+/* ======================= Stanja: pauza, greška ========================== */
+
+.state-screen {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 36px 28px;
+  text-align: center;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #1d1749, #141036);
+  box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow);
+  animation: routeIn 0.5s var(--spring);
+}
+
+.state-screen .mascot {
+  width: 140px;
+  height: auto;
+}
+
+.state-screen h1 {
+  font-size: 34px;
+  font-style: italic;
+}
+
+.state-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* ================================ Provera 18+ =========================== */
+
+.age-back {
+  z-index: 200;
+  background:
+    radial-gradient(600px 400px at 50% 30%, rgba(122, 60, 255, 0.35), transparent 70%),
+    rgba(4, 2, 16, 0.92);
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.age-back.out {
+  opacity: 0;
+}
+
+.age-back.peek {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.age-modal {
+  width: min(460px, 100%);
+  overflow: visible;
+  margin-top: 60px;
+  padding: 28px 28px 24px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.age-art .mascot {
+  width: 150px;
+  height: auto;
+  margin-top: -80px;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+}
+
+.age-modal h2 {
+  font-size: 34px;
+  font-style: italic;
+}
+
+.age-actions {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.age-no {
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 77, 109, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 77, 109, 0.4);
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.age-legal a {
+  color: var(--cyan);
+}
+
+/* ============================== Prelaz ruta ============================= */
+
+.route {
+  animation: routeIn 0.45s var(--ease);
+}
+
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.hist-ic {
+  --ga: #7a3cff;
+  --gb: #1c1466;
+}
+
+.hist-ic svg {
+  width: 70px;
+  height: 70px;
+  margin: 0;
+}

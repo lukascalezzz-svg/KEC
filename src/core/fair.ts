@@ -17,17 +17,14 @@ interface FairState {
   previous?: { serverSeed: string; serverSeedHash: string; clientSeed: string; lastNonce: number };
 }
 
-const enc = new TextEncoder();
+import { floatsFor, sha256 } from '../logic/fair';
+import { sanitizeFair } from '../logic/sanitize';
+export { floatsFor, sha256, shuffle } from '../logic/fair';
 
 function randomHex(bytes: number) {
   const a = new Uint8Array(bytes);
   crypto.getRandomValues(a);
   return [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-export async function sha256(text: string) {
-  const buf = await crypto.subtle.digest('SHA-256', enc.encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 let state: FairState | null = null;
@@ -42,35 +39,30 @@ function persist() {
   listeners.forEach((f) => f());
 }
 
-async function ensure(): Promise<FairState> {
-  if (state) return state;
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) state = JSON.parse(raw) as FairState;
-  } catch {
-    /* ignore */
-  }
-  if (!state?.serverSeed) {
-    const serverSeed = randomHex(32);
-    state = { serverSeed, serverSeedHash: await sha256(serverSeed), clientSeed: randomHex(8), nonce: 0 };
-    persist();
-  }
-  return state;
-}
+let loading: Promise<FairState> | null = null;
 
-export async function floatsFor(serverSeed: string, clientSeed: string, nonce: number, count: number) {
-  const key = await crypto.subtle.importKey('raw', enc.encode(serverSeed), { name: 'HMAC', hash: 'SHA-256' }, false, [
-    'sign',
-  ]);
-  const out: number[] = [];
-  for (let round = 0; out.length < count; round++) {
-    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(`${clientSeed}:${nonce}:${round}`)));
-    for (let i = 0; i + 4 <= sig.length && out.length < count; i += 4) {
-      // 4 bajta → float u [0,1): b0/256 + b1/256² + b2/256³ + b3/256⁴
-      out.push(sig[i] / 256 + sig[i + 1] / 256 ** 2 + sig[i + 2] / 256 ** 3 + sig[i + 3] / 256 ** 4);
+/** Učitava ili pravi seed tačno jednom, i kad ga više poziva traži istovremeno. */
+function ensure(): Promise<FairState> {
+  if (state) return Promise.resolve(state);
+  loading ??= (async () => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const clean = sanitizeFair(JSON.parse(raw));
+        // heš mora da odgovara seed-u; inače je stanje menjano i ne može se proveriti
+        if (clean && (await sha256(clean.serverSeed)) === clean.serverSeedHash) state = clean;
+      }
+    } catch {
+      /* ignore */
     }
-  }
-  return out;
+    if (!state) {
+      const serverSeed = randomHex(32);
+      state = { serverSeed, serverSeedHash: await sha256(serverSeed), clientSeed: randomHex(8), nonce: 0 };
+      persist();
+    }
+    return state;
+  })();
+  return loading;
 }
 
 export interface Draw {
@@ -87,16 +79,6 @@ export async function draw(count: number): Promise<Draw> {
   persist();
   const floats = await floatsFor(s.serverSeed, s.clientSeed, nonce, count);
   return { floats, nonce, clientSeed: s.clientSeed, serverSeedHash: s.serverSeedHash };
-}
-
-/** Fisher–Yates mešanje vođeno float-ovima (potrebno n-1 brojeva). */
-export function shuffle<T>(items: T[], floats: number[]): T[] {
-  const a = items.slice();
-  for (let i = a.length - 1, k = 0; i > 0; i--, k++) {
-    const j = Math.floor(floats[k] * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 export const fair = {

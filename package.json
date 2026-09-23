@@ -8,15 +8,21 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types scripts/rtp.ts"
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts",
+    "rtp": "node --experimental-strip-types --no-warnings scripts/rtp.ts",
+    "assets": "node scripts/make-assets.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.2",
+    "playwright-core": "1.56",
     "typescript": "^7.0.2",
     "vite": "^8.3.0"
   },
   "dependencies": {
     "@fontsource-variable/exo-2": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22.6"
   }
 }

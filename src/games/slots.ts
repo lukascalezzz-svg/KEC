@@ -5,7 +5,7 @@ import { store } from '../core/store';
 import { money, whole } from '../core/format';
 import { betInput, celebrate, ensureFunds, gameShell, toast } from '../core/ui';
 import { sfx } from '../core/audio';
-import { LINES, REELS, SYMBOLS, type Sym, evaluate, stopsFromFloats, windowAt } from './slotsLogic';
+import { LINES, REELS, SYMBOLS, type Sym, evaluate, stopsFromFloats, windowAt } from '../logic/slots';
 
 const ICON: Record<Sym, string> = {
   W: `<rect x="14" y="8" width="72" height="84" rx="10" fill="#f6efe0" stroke="url(#sg)" stroke-width="4"/>

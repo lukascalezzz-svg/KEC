@@ -11,11 +11,13 @@ import { money, whole } from './core/format';
 import { toast } from './core/ui';
 import { brandMark, coinIcon } from './core/art';
 import { openFairModal } from './core/fairModal';
-import { openDaily } from './core/modals';
+import { openDaily, ageGate, startRealityCheck } from './core/modals';
 import { sfx } from './core/audio';
 import { GAMES, gameById } from './games/registry';
 import { renderLobby } from './pages/lobby';
 import { renderHistory } from './pages/history';
+import { renderPrivacy, renderTerms, renderResponsible, fmtDuration } from './pages/legal';
+import { mascot } from './core/art';
 
 const app = document.getElementById('app')!;
 
@@ -129,7 +131,18 @@ const footer = h(
         'KEC je demo sa virtuelnim žetonima. Žetoni nemaju novčanu vrednost i ne mogu se uplatiti ni isplatiti. Igre na sreću mogu da izazovu zavisnost. Ako igra prestane da bude zabava, napravi pauzu.',
       ),
     ),
-    h('div', h('span.brand-word', { style: 'font-size:20px' }, 'KEC'), h('div', '© 2026 · Svi ishodi proverljivi preko HMAC-SHA256')),
+    h(
+      'div.footer-side',
+      h(
+        'nav.footer-links',
+        { 'aria-label': 'Pravne informacije' },
+        h('a', { href: '#/privatnost' }, 'Politika privatnosti'),
+        h('a', { href: '#/uslovi' }, 'Uslovi korišćenja'),
+        h('a', { href: '#/odgovorno-igranje' }, 'Odgovorno igranje'),
+        h('button', { type: 'button', onclick: () => void openFairModal() }, 'Provably fair'),
+      ),
+      h('div', h('span.brand-word', { style: 'font-size:20px' }, 'KEC'), h('div', '© 2026 · Svi ishodi proverljivi preko HMAC-SHA256')),
+    ),
   ),
 );
 
@@ -191,21 +204,63 @@ async function route() {
   window.scrollTo({ top: 0 });
 
   const game = gameById(path);
-  if (game) {
+  if (game && store.pausedFor > 0) {
+    document.title = 'Pauza — KEC';
+    host.append(pauseScreen());
+  } else if (game) {
     document.title = `${game.name} — KEC`;
     host.append(h('div.loading', h('span.loader')));
-    const mod = await game.load();
-    if (token !== routeToken) return;
-    host.replaceChildren();
-    cleanup = mod.mount(host);
+    try {
+      const mod = await game.load();
+      if (token !== routeToken) return;
+      host.replaceChildren();
+      cleanup = mod.mount(host);
+    } catch {
+      // najčešće: nova verzija sajta je objavljena, a stari fajl više ne postoji
+      if (token !== routeToken) return;
+      host.replaceChildren(errorScreen());
+    }
   } else if (path === 'istorija') {
     document.title = 'Istorija opklada — KEC';
     cleanup = renderHistory(host);
+  } else if (path === 'privatnost') {
+    document.title = 'Politika privatnosti — KEC';
+    cleanup = renderPrivacy(host);
+  } else if (path === 'uslovi') {
+    document.title = 'Uslovi korišćenja — KEC';
+    cleanup = renderTerms(host);
+  } else if (path === 'odgovorno-igranje') {
+    document.title = 'Odgovorno igranje — KEC';
+    cleanup = renderResponsible(host);
   } else {
     document.title = 'KEC — Game salon';
     cleanup = renderLobby(host);
   }
 }
 
+function pauseScreen() {
+  return h(
+    'div.state-screen',
+    mascot('mascot'),
+    h('p.kicker', 'Samoisključenje'),
+    h('h1', 'Pauza je aktivna'),
+    h('p.muted', `Igre su zaključane još ${fmtDuration(store.pausedFor)}. Tako si podesio i to poštujemo.`),
+    h('div.state-actions', h('a.btn', { href: '#/odgovorno-igranje' }, 'Odgovorno igranje'), h('a.btn.btn-primary', { href: '#/' }, 'Nazad u salon')),
+  );
+}
+
+function errorScreen() {
+  return h(
+    'div.state-screen',
+    mascot('mascot'),
+    h('p.kicker', 'Nešto je zapelo'),
+    h('h1', 'Igra nije učitana'),
+    h('p.muted', 'Verovatno je objavljena nova verzija sajta ili je veza prekinuta. Osveži stranicu i probaj ponovo.'),
+    h('div.state-actions', h('button.btn.btn-primary', { type: 'button', onclick: () => location.reload() }, 'Osveži stranicu')),
+  );
+}
+
 window.addEventListener('hashchange', route);
 void route();
+ageGate();
+startRealityCheck();

@@ -5,11 +5,7 @@ import { store } from '../core/store';
 import { money, mult, plural } from '../core/format';
 import { betInput, celebrate, ensureFunds, gameShell } from '../core/ui';
 import { sfx } from '../core/audio';
-
-const SHOTS = 5;
-const EDGE = 0.97;
-/** Golman pokriva jednu od tri kolone → gol sa verovatnoćom 2/3, pa je fer množilac 1,5 po golu. */
-export const LADDER = Array.from({ length: SHOTS }, (_, i) => Math.floor(EDGE * Math.pow(1.5, i + 1) * 100) / 100);
+import { SHOTS, LADDER } from '../logic/penalty';
 
 // geometrija gola u viewBox 800×520
 const G = { x0: 190, x1: 610, top: 120, ground: 318 };
@@ -56,7 +52,7 @@ export function mount(root: HTMLElement) {
     return i % 2 ? '' : `<rect x="0" y="${y0}" width="800" height="${y1 - y0}" fill="rgba(255,255,255,.035)"/>`;
   }).join('');
 
-  const scene = svg(`<svg class="pk-scene" viewBox="0 0 800 520" role="img" aria-label="Gol, golman i lopta">
+  const scene = svg(`<svg class="pk-scene" viewBox="0 0 800 520" role="group" aria-label="Gol, golman i lopta. Izaberi deo gola za šut.">
     <defs>
       <radialGradient id="pkLight" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="rgba(160,200,255,.45)"/><stop offset="1" stop-color="rgba(160,200,255,0)"/></radialGradient>
       <linearGradient id="pkPitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa65e"/><stop offset="1" stop-color="#0b4a3a"/></linearGradient>

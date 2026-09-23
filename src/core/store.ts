@@ -1,4 +1,5 @@
 import { round2 } from './format';
+import { sanitizeState } from '../logic/sanitize';
 
 export type GameId = 'blackjack' | 'rulet' | 'poker' | 'slotovi' | 'mines' | 'penali' | 'kuglanje';
 
@@ -27,6 +28,9 @@ interface State {
   sound: boolean;
   lastRefill: number;
   lastDaily: number;
+  ageOk: boolean;
+  pauseUntil: number;
+  realityMins: number;
   records: Partial<Record<GameId, GameRecord>>;
   totals: { wagered: number; won: number; bets: number; best: number };
 }
@@ -46,20 +50,29 @@ function load(): State {
     sound: true,
     lastRefill: 0,
     lastDaily: 0,
+    ageOk: false,
+    pauseUntil: 0,
+    realityMins: 30,
     records: {},
     totals: { wagered: 0, won: 0, bets: 0, best: 0 },
   };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return fresh;
-    const parsed = JSON.parse(raw) as Partial<State>;
-    return { ...fresh, ...parsed, totals: { ...fresh.totals, ...parsed.totals } };
+    return sanitizeState(JSON.parse(raw), fresh, HISTORY_CAP);
   } catch {
     return fresh;
   }
 }
 
 const state = load();
+
+// Drugi tab je promenio stanje: preuzmi ga, da se tabovi ne bi međusobno prepisivali
+window.addEventListener('storage', (e) => {
+  if (e.key !== KEY) return;
+  Object.assign(state, load());
+  listeners.forEach((fn) => fn());
+});
 const listeners = new Set<() => void>();
 
 function persist() {
@@ -145,6 +158,46 @@ export const store = {
     if (full.bet > 0) r.bestMult = Math.max(r.bestMult, round2(full.payout / full.bet));
     emit();
     return full;
+  },
+
+  get ageOk() {
+    return state.ageOk;
+  },
+
+  confirmAge() {
+    state.ageOk = true;
+    emit();
+  },
+
+  /** Milisekunde do kraja samoisključenja (0 = nema pauze). */
+  get pausedFor() {
+    return Math.max(0, state.pauseUntil - Date.now());
+  },
+
+  /** Zaključava igre na zadati period. Pauza se ne može skratiti, samo produžiti. */
+  pause(ms: number) {
+    state.pauseUntil = Math.max(state.pauseUntil, Date.now() + ms);
+    emit();
+  },
+
+  get realityMins() {
+    return state.realityMins;
+  },
+
+  set realityMins(v: number) {
+    state.realityMins = [0, 15, 30, 60].includes(v) ? v : 30;
+    emit();
+  },
+
+  /** Briše sve što KEC čuva u ovom browseru. */
+  wipeAll() {
+    try {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith('kec.'))
+        .forEach((k) => localStorage.removeItem(k));
+    } catch {
+      /* ignore */
+    }
   },
 
   get records() {

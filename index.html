@@ -2,14 +2,53 @@
 <html lang="sr-Latn">
   <head>
     <meta charset="UTF-8" />
+    <!--CSP-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0A0907" />
-    <meta name="description" content="KEC — kazino salon sa sedam igara, jednim balansom i ishodima koje možeš da proveriš. Demo sa virtuelnim žetonima." />
+    <meta name="theme-color" content="#0b0822" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>KEC — Game salon</title>
+    <meta
+      name="description"
+      content="KEC je game salon sa sedam igara: blackjack, rulet, video poker, Mines, penali, kuglanje i slot. Virtuelni žetoni, bez pravog novca, a svaki ishod možeš sam da proveriš."
+    />
+    <meta name="application-name" content="KEC" />
+    <meta name="apple-mobile-web-app-title" content="KEC" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KEC" />
+    <meta property="og:locale" content="sr_RS" />
+    <meta property="og:title" content="KEC — Game salon" />
+    <meta property="og:description" content="Sedam igara, jedan balans i ishodi koje možeš da proveriš. Demo sa virtuelnim žetonima." />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%OG_IMAGE%" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KEC game salon: maskota Keca i ikone sedam igara" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KEC — Game salon" />
+    <meta name="twitter:description" content="Sedam igara, jedan balans i ishodi koje možeš da proveriš." />
+    <meta name="twitter:image" content="%OG_IMAGE%" />
+
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>KEC — Kazino salon</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <div style="max-width: 560px; margin: 80px auto; padding: 24px; font-family: system-ui, sans-serif; color: #f5f3ff; background: #161139; border-radius: 20px; text-align: center">
+        <h1 style="margin: 0 0 8px">KEC</h1>
+        <p>Za igranje je potreban JavaScript. Uključi ga u podešavanjima browsera i osveži stranicu.</p>
+      </div>
+      <style>
+        body { background: #080619; }
+      </style>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

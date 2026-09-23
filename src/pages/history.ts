@@ -3,6 +3,8 @@ import { store } from '../core/store';
 import { money, whole } from '../core/format';
 import { gameById } from '../games/registry';
 import { toast } from '../core/ui';
+import { openConfirm } from '../core/modals';
+import { clockIcon, gameIcon, mascot } from '../core/art';
 
 export function renderHistory(host: HTMLElement) {
   const render = () => {
@@ -12,17 +14,21 @@ export function renderHistory(host: HTMLElement) {
     host.replaceChildren(
       h(
         'header.game-head',
-        h('div', h('p.kicker', 'Knjiga opklada'), h('h1.game-title', 'Istorija')),
+        h('div.game-id', h('div.game-ic.hist-ic', clockIcon()), h('div', h('a.back-link', { href: '#/' }, '← Salon'), h('h1.game-title', 'Istorija'), h('p.kicker', 'Knjiga opklada'))),
         h(
           'button.btn.btn-sm',
           {
             type: 'button',
-            onclick: () => {
-              if (confirm('Vratiti balans na 10.000 i obrisati istoriju?')) {
-                store.reset();
-                toast('Nova sesija. Balans je 10.000 žetona.');
-              }
-            },
+            onclick: () =>
+              openConfirm({
+                title: 'Počni novu sesiju?',
+                text: 'Balans se vraća na 10.000 žetona, a istorija i rekordi se brišu. Ovo ne može da se poništi.',
+                confirm: 'Nova sesija',
+                onConfirm: () => {
+                  store.reset();
+                  toast('Nova sesija. Balans je 10.000 žetona.', 'win');
+                },
+              }),
           },
           'Nova sesija',
         ),
@@ -49,7 +55,7 @@ export function renderHistory(host: HTMLElement) {
                   const net = r.payout - r.bet;
                   return h(
                     'tr',
-                    h('td', h('b', gameById(r.game)?.name ?? r.game)),
+                    h('td', h('span.ledger-game', gameIcon(r.game), h('b', gameById(r.game)?.name ?? r.game))),
                     h('td.muted', r.note),
                     h('td.num', money(r.bet)),
                     h('td.num', r.bet ? '×' + (r.payout / r.bet).toFixed(2).replace('.', ',') : '—'),
@@ -61,7 +67,13 @@ export function renderHistory(host: HTMLElement) {
               ),
             ),
           )
-        : h('div.empty-ledger', h('p', 'Knjiga je prazna.'), h('a.btn.btn-primary', { href: '#/' }, 'Nazad u salon')),
+        : h(
+            'div.empty-ledger',
+            mascot('mascot mini'),
+            h('p', 'Knjiga je prazna'),
+            h('p.muted.small', 'Svaka odigrana runda se ovde beleži sa nonce-om i hešom, pa je možeš kasnije proveriti.'),
+            h('a.btn.btn-primary', { href: '#/' }, 'Izaberi igru'),
+          ),
     );
   };
   render();

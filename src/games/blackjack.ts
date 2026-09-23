@@ -1,6 +1,7 @@
 import '../styles/blackjack.css';
 import { h, svg, wait } from '../core/dom';
 import { type Card, cardEl, reveal } from '../core/cards';
+import { cardValue, score, isBlackjack, cardFromFloat, resolveHand, dealerHits } from '../logic/blackjack';
 import { draw } from '../core/fair';
 import { store } from '../core/store';
 import { money } from '../core/format';
@@ -19,21 +20,6 @@ interface Hand {
 }
 
 type Phase = 'bet' | 'busy' | 'player';
-
-const cardValue = (c: Card) => (c.r >= 10 ? 10 : c.r);
-
-export function score(cards: Card[]) {
-  let total = 0;
-  let aces = 0;
-  for (const c of cards) {
-    total += cardValue(c);
-    if (c.r === 1) aces++;
-  }
-  const soft = aces > 0 && total + 10 <= 21;
-  return { total: soft ? total + 10 : total, soft };
-}
-
-const isBlackjack = (cards: Card[]) => cards.length === 2 && score(cards).total === 21;
 
 export function mount(root: HTMLElement) {
   const shell = gameShell({
@@ -92,11 +78,8 @@ export function mount(root: HTMLElement) {
   let meta = { nonce: 0, clientSeed: '', serverSeedHash: '' };
   let alive = true;
 
-  const next = (): Card => {
-    const f = queue.shift() ?? Math.random();
-    const i = Math.floor(f * 52);
-    return { r: (i % 13) + 1, s: Math.floor(i / 13) };
-  };
+  // 52 float-a je više nego dovoljno za jednu ruku (najviše ~20 karata sa splitom)
+  const next = (): Card => cardFromFloat(queue.shift() ?? 0);
 
   function sync() {
     // igrač je napustio sto usred ruke: preostale ruke stoje, diler igra do kraja
@@ -303,7 +286,7 @@ export function mount(root: HTMLElement) {
     await revealHole();
     const anyAlive = player.some((x) => score(x.cards).total <= 21);
     if (anyAlive) {
-      while (score(dealer).total < 17) {
+      while (dealerHits(dealer)) {
         await giveDealer();
       }
     }
@@ -318,15 +301,7 @@ export function mount(root: HTMLElement) {
     for (const x of player) {
       const p = score(x.cards).total;
       const pBJ = isBlackjack(x.cards) && !x.split;
-      let r: 'win' | 'push' | 'lose' | 'bj';
-      if (pBJ && !dBJ) r = 'bj';
-      else if (pBJ && dBJ) r = 'push';
-      else if (dBJ) r = 'lose';
-      else if (p > 21) r = 'lose';
-      else if (d > 21 || p > d) r = 'win';
-      else if (p === d) r = 'push';
-      else r = 'lose';
-      const pay = r === 'bj' ? x.bet * 2.5 : r === 'win' ? x.bet * 2 : r === 'push' ? x.bet : 0;
+      const { result: r, pay } = resolveHand(x.cards, x.split, dealer, x.bet);
       payout += pay;
       x.el.classList.add('res-' + r);
       x.el.append(h('span.bj-res', { bj: 'Blackjack', win: 'Dobitak', push: 'Nerešeno', lose: p > 21 ? 'Preko' : 'Gubitak' }[r]));

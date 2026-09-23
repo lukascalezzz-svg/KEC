@@ -3,7 +3,7 @@ import { store, DAILY_AMOUNT } from './store';
 import { money, whole } from './format';
 import { toast, sparkle } from './ui';
 import { sfx } from './audio';
-import { giftIcon, trophyIcon, helpIcon, gameIcon } from './art';
+import { giftIcon, trophyIcon, helpIcon, gameIcon, mascot } from './art';
 import { GAMES } from '../games/registry';
 
 export function openModal(opts: { kicker: string; title: string; icon?: Element; body: (close: () => void) => Node[] }) {
@@ -130,4 +130,132 @@ export function openHowTo() {
       ),
     ],
   });
+}
+
+/* ------------------------------- Potvrda -------------------------------- */
+
+export function openConfirm(o: { title: string; text: string; confirm: string; danger?: boolean; onConfirm: () => void }) {
+  openModal({
+    kicker: 'Potvrda',
+    title: o.title,
+    body: (close) => [
+      h('p.muted', o.text),
+      h(
+        'div.btn-row',
+        h('button.btn', { type: 'button', onclick: close }, 'Odustani'),
+        h(
+          'button.btn' + (o.danger ? '.lg-danger' : '.btn-primary'),
+          {
+            type: 'button',
+            onclick: () => {
+              close();
+              o.onConfirm();
+            },
+          },
+          o.confirm,
+        ),
+      ),
+    ],
+  });
+}
+
+/* ------------------------------ Provera 18+ ----------------------------- */
+
+/** Prva poseta: potvrda punoletstva. Bez nje se igre ne prikazuju. */
+export function ageGate() {
+  if (store.ageOk) return;
+  const back = h(
+    'div.modal-back.age-back',
+    h(
+      'div.modal.age-modal',
+      { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'age-title' },
+      h('div.age-art', mascot('mascot')),
+      h('p.kicker', 'Dobro došao u KEC'),
+      h('h2#age-title', 'Imaš li 18 godina?'),
+      h(
+        'p.muted',
+        'KEC je zabava za punoletne sa virtuelnim žetonima. Žetoni nemaju novčanu vrednost i ne mogu se kupiti ni isplatiti.',
+      ),
+      h(
+        'div.age-actions',
+        h(
+          'button.btn.btn-primary.btn-lg',
+          {
+            type: 'button',
+            onclick: () => {
+              store.confirmAge();
+              sfx.win();
+              back.classList.add('out');
+              setTimeout(() => back.remove(), 300);
+            },
+          },
+          'Imam 18+, uđi',
+        ),
+        h(
+          'button.btn.btn-lg',
+          {
+            type: 'button',
+            onclick: () => {
+              const m = back.querySelector('.age-modal')!;
+              m.querySelector('.age-actions')!.replaceWith(
+                h('p.age-no', 'Hvala na iskrenosti. KEC je dostupan samo punoletnima. Vidimo se kad napuniš 18.'),
+              );
+            },
+          },
+          'Nemam 18',
+        ),
+      ),
+      h(
+        'p.small.muted.age-legal',
+        'Ulaskom prihvataš ',
+        h('a', { href: '#/uslovi' }, 'Uslove korišćenja'),
+        ' i ',
+        h('a', { href: '#/privatnost' }, 'Politiku privatnosti'),
+        '.',
+      ),
+    ),
+  );
+  // linkovi ka pravnim stranama rade i pre potvrde
+  back.querySelectorAll('.age-legal a').forEach((a) => a.addEventListener('click', () => back.classList.add('peek')));
+  window.addEventListener('hashchange', () => {
+    if (!store.ageOk) back.classList.toggle('peek', /privatnost|uslovi|odgovorno/.test(location.hash));
+  });
+  document.body.append(back);
+  (back.querySelector('.btn-primary') as HTMLElement).focus();
+}
+
+/* ---------------------------- Podsetnik (reality check) ---------------------------- */
+
+const sessionStart = Date.now();
+const startWagered = store.totals.wagered;
+const startWon = store.totals.won;
+
+export function startRealityCheck() {
+  let lastShown = Date.now();
+  window.setInterval(() => {
+    const mins = store.realityMins;
+    if (!mins || document.hidden || document.querySelector('.modal-back')) return;
+    if (Date.now() - lastShown < mins * 60_000) return;
+    lastShown = Date.now();
+    const played = Math.round((Date.now() - sessionStart) / 60_000);
+    const wagered = store.totals.wagered - startWagered;
+    const net = store.totals.won - startWon - wagered;
+    openModal({
+      kicker: 'Podsetnik',
+      title: `Igraš ${played} min`,
+      body: (close) => [
+        h(
+          'dl.session-stats',
+          h('div', h('dt', 'Uloženo u sesiji'), h('dd', money(wagered))),
+          h('div', h('dt', 'Rezultat sesije'), h('dd', { class: net >= 0 ? 'pos' : 'neg' }, (net >= 0 ? '+' : '') + money(net))),
+        ),
+        h('p.muted.small', 'Kratka pauza pomaže da igra ostane zabava. Podsetnik menjaš na strani „Odgovorno igranje“.'),
+        h(
+          'div.btn-row',
+          h('a.btn', { href: '#/odgovorno-igranje', onclick: close }, 'Podešavanja'),
+          h('button.btn.btn-primary', { type: 'button', onclick: close }, 'Nastavi'),
+        ),
+      ],
+    });
+  }, 20_000);
 }

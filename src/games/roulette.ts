@@ -5,47 +5,7 @@ import { store } from '../core/store';
 import { money } from '../core/format';
 import { CHIP_VALUES, celebrate, chip, ensureFunds, gameShell, toast } from '../core/ui';
 import { sfx } from '../core/audio';
-
-const ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
-const RED = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
-const colorOf = (n: number) => (n === 0 ? 'green' : RED.has(n) ? 'red' : 'black');
-const colorName = (n: number) => (n === 0 ? 'zeleno' : RED.has(n) ? 'crveno' : 'crno');
-
-/** Brojevi koje pokriva opklada. */
-export function covers(key: string): number[] {
-  const all = Array.from({ length: 36 }, (_, i) => i + 1);
-  if (key.startsWith('n:')) return [Number(key.slice(2))];
-  switch (key) {
-    case 'red':
-      return all.filter((n) => RED.has(n));
-    case 'black':
-      return all.filter((n) => !RED.has(n));
-    case 'even':
-      return all.filter((n) => n % 2 === 0);
-    case 'odd':
-      return all.filter((n) => n % 2 === 1);
-    case 'low':
-      return all.filter((n) => n <= 18);
-    case 'high':
-      return all.filter((n) => n >= 19);
-    case 'dz1':
-    case 'dz2':
-    case 'dz3': {
-      const d = Number(key[2]) - 1;
-      return all.filter((n) => n > d * 12 && n <= d * 12 + 12);
-    }
-    case 'col1':
-    case 'col2':
-    case 'col3': {
-      const c = Number(key[3]) % 3; // col1 = 1,4,7…  col3 = 3,6,9…
-      return all.filter((n) => n % 3 === c);
-    }
-  }
-  return [];
-}
-
-/** Ukupan povraćaj (ulog + dobitak) — 36/k, što daje kućnu prednost 1/37. */
-export const returnFor = (key: string) => 36 / covers(key).length;
+import { ORDER, RED, colorOf, colorName, covers, returnFor } from '../logic/roulette';
 
 // Istorija preživljava navigaciju u okviru sesije
 const lastNumbers: number[] = [];
@@ -164,11 +124,13 @@ export function mount(root: HTMLElement) {
   const bets = new Map<string, number>();
   const history: [string, number][] = [];
   const cells = new Map<string, HTMLElement>();
-  const board = h('div.rl-board', { role: 'grid', 'aria-label': 'Sto za klađenje' });
+  const board = h('div.rl-board', { role: 'group', 'aria-label': 'Sto za klađenje' });
   let selChip = 100;
 
-  function cell(key: string, label: string | Element, cls: string, area: string) {
-    const el = h('button.rl-cell.' + cls, { type: 'button', 'data-key': key, style: `grid-area:${area}` }, h('span.rl-lbl', label));
+  // [horizontalni raspored, uspravni raspored za telefon] — grid-area za svako polje
+  const areas = new Map<string, [string, string]>();
+  function cell(key: string, label: string | Element, cls: string, wide: string, tall: string) {
+    const el = h('button.rl-cell.' + cls, { type: 'button', 'data-key': key }, h('span.rl-lbl', label));
     el.addEventListener('click', () => place(key, selChip));
     el.addEventListener('contextmenu', (e) => {
       e.preventDefault();
@@ -177,29 +139,40 @@ export function mount(root: HTMLElement) {
     el.addEventListener('mouseenter', () => highlight(key, true));
     el.addEventListener('mouseleave', () => highlight(key, false));
     cells.set(key, el);
+    areas.set(key, [wide, tall]);
     board.append(el);
   }
 
-  cell('n:0', '0', 'green zero', '1 / 1 / 4 / 2');
+  cell('n:0', '0', 'green zero', '1 / 1 / 4 / 2', '1 / 3 / 2 / 6');
   for (let n = 1; n <= 36; n++) {
     const col = Math.ceil(n / 3) + 1;
     const row = 3 - ((n - 1) % 3);
-    cell('n:' + n, String(n), colorOf(n), `${row} / ${col} / ${row + 1} / ${col + 1}`);
+    const vRow = Math.ceil(n / 3) + 1;
+    const vCol = ((n - 1) % 3) + 3;
+    cell('n:' + n, String(n), colorOf(n), `${row} / ${col} / ${row + 1} / ${col + 1}`, `${vRow} / ${vCol} / ${vRow + 1} / ${vCol + 1}`);
   }
-  cell('col3', '2:1', 'out col', '1 / 14 / 2 / 15');
-  cell('col2', '2:1', 'out col', '2 / 14 / 3 / 15');
-  cell('col1', '2:1', 'out col', '3 / 14 / 4 / 15');
-  cell('dz1', '1. tucet', 'out', '4 / 2 / 5 / 6');
-  cell('dz2', '2. tucet', 'out', '4 / 6 / 5 / 10');
-  cell('dz3', '3. tucet', 'out', '4 / 10 / 5 / 14');
-  cell('low', '1–18', 'out', '5 / 2 / 6 / 4');
-  cell('even', 'Par', 'out', '5 / 4 / 6 / 6');
+  cell('col3', '2:1', 'out col', '1 / 14 / 2 / 15', '14 / 5 / 15 / 6');
+  cell('col2', '2:1', 'out col', '2 / 14 / 3 / 15', '14 / 4 / 15 / 5');
+  cell('col1', '2:1', 'out col', '3 / 14 / 4 / 15', '14 / 3 / 15 / 4');
+  cell('dz1', '1. tucet', 'out', '4 / 2 / 5 / 6', '2 / 2 / 6 / 3');
+  cell('dz2', '2. tucet', 'out', '4 / 6 / 5 / 10', '6 / 2 / 10 / 3');
+  cell('dz3', '3. tucet', 'out', '4 / 10 / 5 / 14', '10 / 2 / 14 / 3');
+  cell('low', '1–18', 'out', '5 / 2 / 6 / 4', '2 / 1 / 4 / 2');
+  cell('even', 'Par', 'out', '5 / 4 / 6 / 6', '4 / 1 / 6 / 2');
   const diamond = (fill: string) =>
     svg(`<svg class="rl-diamond" viewBox="0 0 40 22" aria-hidden="true"><path d="M20 1 39 11 20 21 1 11z" fill="${fill}" stroke="#fff" stroke-width="1.6"/></svg>`);
-  cell('red', diamond('#ff4d6d'), 'out', '5 / 6 / 6 / 8');
-  cell('black', diamond('#1b1640'), 'out', '5 / 8 / 6 / 10');
-  cell('odd', 'Nepar', 'out', '5 / 10 / 6 / 12');
-  cell('high', '19–36', 'out', '5 / 12 / 6 / 14');
+  cell('red', diamond('#ff4d6d'), 'out', '5 / 6 / 6 / 8', '6 / 1 / 8 / 2');
+  cell('black', diamond('#1b1640'), 'out', '5 / 8 / 6 / 10', '8 / 1 / 10 / 2');
+  cell('odd', 'Nepar', 'out', '5 / 10 / 6 / 12', '10 / 1 / 12 / 2');
+  cell('high', '19–36', 'out', '5 / 12 / 6 / 14', '12 / 1 / 14 / 2');
+
+  const narrow = window.matchMedia('(max-width: 640px)');
+  const layout = () => {
+    board.classList.toggle('vertical', narrow.matches);
+    for (const [key, el] of cells) el.style.gridArea = areas.get(key)![narrow.matches ? 1 : 0];
+  };
+  layout();
+  narrow.addEventListener('change', layout);
   cells.get('red')!.setAttribute('aria-label', 'Crveno');
   cells.get('black')!.setAttribute('aria-label', 'Crno');
 
@@ -303,7 +276,7 @@ export function mount(root: HTMLElement) {
   });
 
   shell.panel.append(
-    h('div', h('label.field-label', h('span', 'Žeton'), h('span.muted.small', 'desni klik skida')), rack),
+    h('div', h('label.field-label', h('span', 'Žeton'), h('span.muted.small', window.matchMedia('(hover: none)').matches ? '„Poništi“ skida poslednji' : 'desni klik skida')), rack),
     h('div.rl-tools', undoBtn, clearBtn, dblBtn, repeatBtn),
     h('hr'),
     h('div.stat-line', h('span.muted', 'Ukupan ulog'), totalEl),
@@ -385,6 +358,7 @@ export function mount(root: HTMLElement) {
 
   return () => {
     alive = false;
+    narrow.removeEventListener('change', layout);
     cancelAnimationFrame(raf);
     document.removeEventListener('keydown', onKey);
   };
