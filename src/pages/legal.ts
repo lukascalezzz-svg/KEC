@@ -70,7 +70,9 @@ export function renderPrivacy(host: HTMLElement) {
       onclick: () =>
         openConfirm({
           title: 'Obrisati sve podatke?',
-          text: 'Brišu se balans, istorija, rekordi, podešavanja i seed-ovi iz ovog browsera. Ovo ne može da se poništi.',
+          text: store.pausedFor
+            ? 'Brišu se balans, istorija, rekordi i seed-ovi. Aktivna pauza ostaje do isteka. Ovo ne može da se poništi.'
+            : 'Brišu se balans, istorija, rekordi, podešavanja i seed-ovi iz ovog browsera. Ovo ne može da se poništi.',
           confirm: 'Obriši sve',
           danger: true,
           onConfirm: () => {

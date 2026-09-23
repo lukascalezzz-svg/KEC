@@ -189,12 +189,17 @@ export const store = {
     emit();
   },
 
-  /** Briše sve što KEC čuva u ovom browseru. */
+  /**
+   * Briše sve što KEC čuva u ovom browseru. Aktivna pauza (samoisključenje) je
+   * zaštitna mera koju je igrač sam uključio, pa ostaje do isteka.
+   */
   wipeAll() {
+    const keepPause = state.pauseUntil > Date.now() ? state.pauseUntil : 0;
     try {
       Object.keys(localStorage)
         .filter((k) => k.startsWith('kec.'))
         .forEach((k) => localStorage.removeItem(k));
+      if (keepPause) localStorage.setItem(KEY, JSON.stringify({ pauseUntil: keepPause, ageOk: state.ageOk }));
     } catch {
       /* ignore */
     }
