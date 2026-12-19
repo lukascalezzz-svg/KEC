@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stomatološki centar Šiljegović · Gornji Milanovac</title>
+<meta name="description" content="Estetska, opšta i dečija stomatologija u Gornjem Milanovcu. Kompozitne fasete bez brušenja, beljenje, mašinska endodoncija, metalokeramičke krunice. Prva konsultacija besplatna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="loader" aria-hidden="true">
+  <svg class="loader__tooth" viewBox="0 0 200 250">
+    <path d="M100 32C70 10 28 16 24 56c-4 36 12 60 22 84 8 20 4 60 16 86 8 16 21 8 23-14 3-26 7-46 15-46s12 20 15 46c2 22 15 30 23 14 12-26 8-66 16-86 10-24 26-48 22-84C172 16 130 10 100 32Z"/>
+  </svg>
+  <div class="loader__count"><span>0</span>%</div>
+  <div class="loader__word">Novi osmeh počinje ovde</div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#top" class="nav__brand">
+    <span class="mono">MŠ</span>
+    <span class="nav__name">Šiljegović<small>stomatološki centar</small></span>
+  </a>
+  <nav class="nav__links">
+    <a href="#usluge">Usluge</a>
+    <a href="#rezultati">Pre / Posle</a>
+    <a href="#fasete">Fasete</a>
+    <a href="#doktorka">O doktorki</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a href="tel:+381616123287" class="btn btn--dark magnetic"><span>Zakaži pregled</span><i>→</i></a>
+  <button class="nav__burger" aria-label="Meni"><span></span><span></span></button>
+</header>
+
+<div class="menu" aria-hidden="true">
+  <a href="#usluge">Usluge</a><a href="#rezultati">Pre / Posle</a><a href="#fasete">Fasete</a><a href="#doktorka">O doktorki</a><a href="#kontakt">Kontakt</a>
+  <a href="tel:+381616123287" class="menu__tel">061 612 3287</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bgword" aria-hidden="true">Šiljegović</div>
+
+  <div class="hero__top">
+    <span class="pill"><i></i>Besplatna prva konsultacija</span>
+    <div class="hero__meta">
+      <span>Vuka Karadžića 3a</span>
+      <span>Gornji Milanovac</span>
+    </div>
+  </div>
+
+  <h1 class="hero__title">
+    <span class="line l1"><span class="split">Novi osmeh</span></span>
+    <span class="line l2"><em class="split">počinje</em></span>
+    <span class="line l3"><span class="split">ovde.</span></span>
+  </h1>
+
+  <div class="tooth3d" aria-hidden="true">
+    <div class="orbit orbit--a"></div>
+    <div class="orbit orbit--b"></div>
+    <svg viewBox="0 0 200 250" class="tooth3d__svg">
+      <defs>
+        <radialGradient id="tg" cx="35%" cy="28%" r="80%">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".45" stop-color="#eef0fb"/>
+          <stop offset=".8" stop-color="#c9c3ef"/>
+          <stop offset="1" stop-color="#9d8fe0"/>
+        </radialGradient>
+        <linearGradient id="tr" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="ts" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#5b45c9" flood-opacity=".28"/>
+        </filter>
+      </defs>
+      <path filter="url(#ts)" fill="url(#tg)" d="M100 32C70 10 28 16 24 56c-4 36 12 60 22 84 8 20 4 60 16 86 8 16 21 8 23-14 3-26 7-46 15-46s12 20 15 46c2 22 15 30 23 14 12-26 8-66 16-86 10-24 26-48 22-84C172 16 130 10 100 32Z"/>
+      <path fill="url(#tr)" d="M58 38c-18 4-24 22-22 40 2 14 10 22 16 14 6-10 4-34 18-46 6-6-4-10-12-8Z"/>
+      <ellipse cx="132" cy="46" rx="10" ry="5" fill="#fff" opacity=".8" transform="rotate(20 132 46)"/>
+    </svg>
+    <div class="chip chip--a"><b>Bez brušenja</b><span>kompozitne fasete</span></div>
+    <div class="chip chip--b"><b>Mašinska</b><span>endodoncija</span></div>
+  </div>
+
+  <div class="hero__bottom">
+    <p class="hero__lead">Estetska, opšta i dečija stomatologija u centru Gornjeg Milanovca. Jedna doktorka, puna pažnja — od prvog pregleda do poslednjeg poliranja.</p>
+    <div class="hero__cta">
+      <a href="tel:+381616123287" class="btn btn--dark magnetic"><span>Pozovi 061 612 3287</span><i>→</i></a>
+      <a href="#rezultati" class="btn btn--ghost magnetic"><span>Pogledaj rezultate</span></a>
+    </div>
+  </div>
+  <div class="scrollhint"><span></span>skroluj</div>
+</section>
+
+<!-- FACTS -->
+<section class="facts">
+  <div class="fact"><b data-count="2019">2019</b><span>Diplomirala na Stomatološkom fakultetu u Beogradu</span></div>
+  <div class="fact"><b><span data-count="0">0</span>€</b><span>Prva konsultacija — bez obaveze</span></div>
+  <div class="fact"><b data-count="3">3</b><span>Oblasti: estetika, lečenje, protetika</span></div>
+  <div class="fact"><b data-count="1">1</b><span>Doktorka koja vas vodi od početka do kraja</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Kompozitne fasete</span><i>✦</i><span>Beljenje zuba</span><i>✦</i><span>Dečija stomatologija</span><i>✦</i><span>Endodoncija</span><i>✦</i><span>Krunice</span><i>✦</i><span>Preventiva</span><i>✦</i>
+    <span>Kompozitne fasete</span><i>✦</i><span>Beljenje zuba</span><i>✦</i><span>Dečija stomatologija</span><i>✦</i><span>Endodoncija</span><i>✦</i><span>Krunice</span><i>✦</i><span>Preventiva</span><i>✦</i>
+  </div>
+</div>
+
+<!-- SERVICES (dark, horizontal pin) -->
+<section class="services" id="usluge">
+  <div class="services__head">
+    <h2 class="reveal">Šta radimo — <em>i kako.</em></h2>
+    <p class="reveal">Bez dugačkog cenovnika i nejasnih paketa. Dođete, pogledamo, kažemo vam iskreno šta vam treba.</p>
+  </div>
+  <div class="services__pin">
+    <div class="services__track">
+      <article class="svc" data-cat="Estetika">
+        <span class="svc__no">01</span>
+        <div class="svc__icon"><svg viewBox="0 0 48 48"><path d="M24 8c-6-4-14-3-15 5-1 7 2 12 4 17 2 4 1 11 3 15 2 3 4 1 4-3 1-5 2-8 4-8s3 3 4 8c0 4 2 6 4 3 2-4 1-11 3-15 2-5 5-10 4-17-1-8-9-9-15-5Z"/><path d="M14 16h20" /></svg></div>
+        <h3>Kompozitne fasete</h3>
+        <p>Uključujući varijante <b>bez brušenja zuba</b>. Oblik se gradi prema fizionomiji vašeg lica, pa se ručno polira do prirodnog sjaja.</p>
+        <span class="svc__tag">Estetska stomatologija</span>
+      </article>
+      <article class="svc">
+        <span class="svc__no">02</span>
+        <div class="svc__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2"/></svg></div>
+        <h3>Beljenje zuba</h3>
+        <p>Profesionalni tretman izbeljivanja pod kontrolom stomatologa — bez preteranog, „neonskog“ belog koji odaje da nije prirodno.</p>
+        <span class="svc__tag">Estetska stomatologija</span>
+      </article>
+      <article class="svc">
+        <span class="svc__no">03</span>
+        <div class="svc__icon"><svg viewBox="0 0 48 48"><path d="M16 30c0-7 4-12 8-12s8 5 8 12"/><circle cx="24" cy="12" r="5"/><path d="M10 40c2-4 8-6 14-6s12 2 14 6"/></svg></div>
+        <h3>Opšta i dečija stomatologija</h3>
+        <p>Pregledi, popravke i čuvanje oralnog zdravlja — za odrasle i za decu, u tempu koji detetu ne ostavlja strah od stolice.</p>
+        <span class="svc__tag">Lečenje i prevencija</span>
+      </article>
+      <article class="svc">
+        <span class="svc__no">04</span>
+        <div class="svc__icon"><svg viewBox="0 0 48 48"><path d="M24 6c-5-3-12-2-12 5 0 6 2 10 4 14"/><path d="M24 6c5-3 12-2 12 5 0 6-2 10-4 14"/><path d="M20 22v20M28 22v20" stroke-dasharray="2 3"/></svg></div>
+        <h3>Endodoncija</h3>
+        <p>Lečenje kanala korena savremenom <b>mašinskom obradom</b> — preciznije, brže i komfornije od klasične ručne tehnike.</p>
+        <span class="svc__tag">Lečenje i prevencija</span>
+      </article>
+      <article class="svc">
+        <span class="svc__no">05</span>
+        <div class="svc__icon"><svg viewBox="0 0 48 48"><path d="M12 18c0-6 5-9 12-9s12 3 12 9v4H12z"/><path d="M14 22c0 8 2 18 5 18 2 0 3-6 5-6s3 6 5 6c3 0 5-10 5-18"/></svg></div>
+        <h3>Metalokeramičke krunice</h3>
+        <p>Izrada u saradnji sa zubotehničkom laboratorijom. Vraćamo i funkciju i izgled zuba koji se ne može popraviti plombom.</p>
+        <span class="svc__tag">Protetika</span>
+      </article>
+      <article class="svc svc--cta">
+        <span class="svc__no">→</span>
+        <h3>Niste sigurni šta vam treba?</h3>
+        <p>Zato postoji besplatna konsultacija. Pogledamo, objasnimo, pa vi odlučite.</p>
+        <a href="tel:+381616123287" class="btn btn--light magnetic"><span>061 612 3287</span><i>→</i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="results" id="rezultati">
+  <div class="results__head">
+    <span class="eyebrow reveal">Pre / Posle</span>
+    <h2 class="reveal">Rad govori <em>umesto nas.</em></h2>
+    <p class="reveal">Stvarni pacijenti iz ordinacije. Prevucite liniju da vidite razliku.</p>
+  </div>
+
+  <div class="ba-tabs">
+    <button class="active" data-case="c3">Fasete</button>
+    <button data-case="c2">Protetski rad</button>
+    <button data-case="c1">Ispravka i beljenje</button>
+  </div>
+
+  <div class="ba reveal-scale">
+    <img class="ba__after" src="img/c3-posle.jpg" alt="Posle tretmana">
+    <div class="ba__before"><img src="img/c3-pre.jpg" alt="Pre tretmana"></div>
+    <span class="ba__label ba__label--l">Pre</span>
+    <span class="ba__label ba__label--r">Posle</span>
+    <div class="ba__handle"><span>⟷</span></div>
+  </div>
+  <p class="results__note">Fotografije: <a href="https://www.instagram.com/dr_stom.majasiljegovic/" target="_blank" rel="noopener">@dr_stom.majasiljegovic</a></p>
+</section>
+
+<!-- VENEERS PROCESS (pinned) -->
+<section class="process" id="fasete">
+  <div class="process__left">
+    <span class="eyebrow">Fasete bez brušenja</span>
+    <h2>Tri koraka do osmeha <em>koji je i dalje vaš.</em></h2>
+    <div class="process__progress"><span></span></div>
+  </div>
+  <div class="process__right">
+    <div class="step">
+      <b>01</b>
+      <h3>Konsultacija</h3>
+      <p>Pregled, razgovor o tome šta vam smeta i šta želite. Besplatno i bez obaveze.</p>
+    </div>
+    <div class="step">
+      <b>02</b>
+      <h3>Oblikovanje prema licu</h3>
+      <p>Kompozit se nanosi sloj po sloj i oblikuje prema fizionomiji vašeg lica — širina osmeha, linija usana, oblik zuba.</p>
+    </div>
+    <div class="step">
+      <b>03</b>
+      <h3>Poliranje</h3>
+      <p>Završno poliranje daje prirodan sjaj. Vaši zubi ostaju netaknuti ispod — bez brušenja.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="doctor" id="doktorka">
+  <div class="doctor__card">
+    <div class="doctor__photo">
+      <div class="doctor__ph">
+        <span class="mono mono--xl">MŠ</span>
+        <small>ovde ide portret dr Maje</small>
+      </div>
+    </div>
+    <div class="doctor__text">
+      <span class="eyebrow">O doktorki</span>
+      <h2 class="reveal">Dr Maja <em>Šiljegović</em></h2>
+      <p class="reveal">Doktor stomatologije, Stomatološki fakultet Univerziteta u Beogradu (2019). Ordinaciju u Gornjem Milanovcu vodi lično — svaki pacijent, svaki zub, ista ruka od pregleda do završnog poliranja.</p>
+      <ul class="doctor__list">
+        <li><span>Fokus</span>Estetska stomatologija</li>
+        <li><span>Za decu</span>Dečija stomatologija</li>
+        <li><span>Tehnika</span>Mašinska endodoncija</li>
+        <li><span>Saradnja</span>Zubotehnička laboratorija</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BIG CTA -->
+<section class="cta" id="kontakt">
+  <div class="cta__inner">
+    <span class="eyebrow eyebrow--light">Kontakt</span>
+    <h2 class="cta__title"><span class="split">Prvi pregled</span><br><em class="split">je na nama.</em></h2>
+    <a href="tel:+381616123287" class="cta__phone magnetic">061 612 3287</a>
+    <div class="cta__grid">
+      <div><span>Adresa</span><p>Vuka Karadžića 3a<br>32300 Gornji Milanovac</p></div>
+      <div><span>Telefon</span><p><a href="tel:+381616123287">+381 61 612 3287</a></p></div>
+      <div><span>Email</span><p><a href="mailto:majajoksic994@gmail.com">majajoksic994@gmail.com</a></p></div>
+      <div><span>Instagram</span><p><a href="https://www.instagram.com/dr_stom.majasiljegovic/" target="_blank" rel="noopener">@dr_stom.majasiljegovic</a></p></div>
+    </div>
+    <div class="cta__map">
+      <iframe title="Mapa" loading="lazy" src="https://maps.google.com/maps?q=Vuka%20Karad%C5%BEi%C4%87a%203a%2C%20Gornji%20Milanovac&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__big" aria-hidden="true">Šiljegović</div>
+  <div class="foot__row">
+    <span>© 2026 Stomatološki centar Šiljegović</span>
+    <span>Novi osmeh počinje ovde.</span>
+    <a href="#top">Nazad gore ↑</a>
+  </div>
+</footer>
+
+<a href="tel:+381616123287" class="fab" aria-label="Pozovi">✆</a>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
